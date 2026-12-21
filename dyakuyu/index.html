@@ -3,6 +3,8 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' 'sha256-qOhFsq0QMV2REqNwk5hGH5bZE9SkX6gt6yeyKdYPv+U=' https://*.clarity.ms https://connect.facebook.net https://www.googletagmanager.com; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob: https://*.clarity.ms https://c.bing.com https://www.facebook.com https://www.googletagmanager.com https://*.google-analytics.com; font-src 'self'; connect-src 'self' https://script.google.com https://script.googleusercontent.com https://*.clarity.ms https://c.bing.com https://www.facebook.com https://connect.facebook.net https://*.google-analytics.com https://*.analytics.google.com https://www.googletagmanager.com; form-action 'self' https://www.facebook.com; base-uri 'none'; object-src 'none'; upgrade-insecure-requests">
+<meta name="referrer" content="strict-origin-when-cross-origin">
 <title>Заявку отримано | Маржа</title>
 <meta name="description" content="Ваш запис на консультацію прийнято.">
 <meta name="robots" content="noindex,nofollow">
@@ -19,7 +21,7 @@
 <body data-page="dyakuyu">
 
 <main><section class="hero rain" style="min-height:0">
-<div class="w" style="grid-template-columns:1fr"><div class="top"><a class="logo" href="../" aria-label="Маржа, на головну"><img src="../assets/img/coin.webp" width="34" height="34" alt="">Маржа</a></div><div class="txt" id="has" style="padding-block:24px 60px"><h1 id="t-name" style="font-size:clamp(50px,8vw,96px)">Заявку отримано</h1><p id="t-line">Чекаю вас: <b id="t-slot"></b> за Києвом. Розмова триває 30–40 хвилин.</p><p>Залишився один крок: напишіть мені, щоб закріпити час. Повідомлення вже готове.</p>
+<div class="w" style="grid-template-columns:1fr"><div class="top"><a class="logo" href="../" aria-label="Маржа, на головну"><img src="../assets/img/coin.webp" width="34" height="34" alt="">Маржа</a></div><div class="txt" id="has" style="padding-block:24px 60px"><h1 id="t-name" data-clarity-mask="true" style="font-size:clamp(50px,8vw,96px)">Заявку отримано</h1><p id="t-line">Чекаю вас: <b id="t-slot"></b> за Києвом. Розмова триває 30–40 хвилин.</p><p>Залишився один крок: напишіть мені, щоб закріпити час. Повідомлення вже готове.</p>
 <div class="cta"><a class="btn" id="t-conf" data-cta="confirm" target="_blank" rel="noopener" href="https://t.me/vlad_dev_studio">Підтвердити в Telegram</a></div><div class="cta" id="t-cal"><a class="link" id="t-g" target="_blank" rel="noopener" href="https://calendar.google.com/">Додати в Google Календар</a><a class="link" id="t-i" download="konsultaciya-marzha.ics" href="#">Файл для Apple Календаря</a></div></div>
 <div class="txt" id="none" hidden style="padding-block:24px 60px"><h1 style="font-size:clamp(50px,8vw,96px)">Тут буде ваш запис</h1><p>Поки що ви не залишили заявку.</p><div class="cta"><a class="btn" href="../#zapys">Забронювати консультацію</a></div></div></div></section>
 <section class="sec satin fade"><div class="w"><h2 class="h">Що <span class="g">далі</span></h2><div class="tri">

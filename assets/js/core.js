@@ -7,7 +7,7 @@
   function get(k, s) { try { return (s || localStorage).getItem(k); } catch (e) { return null; } }
   function set(k, v, s) { try { (s || localStorage).setItem(k, v); } catch (e) {} }
   function json(k, s) { try { return JSON.parse(get(k, s)) || null; } catch (e) { return null; } }
-  function uid() { return Date.now().toString(36) + Math.random().toString(36).slice(2, 7); }
+  function uid() { var a = new Uint32Array(2); crypto.getRandomValues(a); return Date.now().toString(36) + a[0].toString(36) + a[1].toString(36).slice(0, 4); }
   var root = (function () { var s = $('script[src*="assets/js/core.js"]'); return s.src.replace(/assets\/js\/core\.js.*$/, ""); })();
   var page = D.body.dataset.page || "";
 
@@ -74,6 +74,7 @@
   D.addEventListener("toggle", function (e) { if (e.target.open && e.target.closest(".faq")) once("faq_open", { q: $("summary", e.target).textContent.slice(0, 60) }); }, true);
 
   /* Лічильники: лише після згоди */
+  var FUNNEL = page === "voronka" || page === "dyakuyu"; // тарифи показують на дзвінку, лічильники там не потрібні
   function loadTags() {
     var s;
     if (C.clarityId) { W.clarity = W.clarity || function () { (W.clarity.q = W.clarity.q || []).push(arguments); }; add("https://www.clarity.ms/tag/" + C.clarityId); }
@@ -97,11 +98,11 @@
     });
     D.body.appendChild(b);
   }
-  if (C.metaPixelId || C.ga4Id || C.clarityId) {
+  if ((C.metaPixelId || C.ga4Id || C.clarityId) && FUNNEL) {
     if (get("d_ok") === "y") loadTags();
     else if (get("d_ok") !== "n") setTimeout(function () { if (!$("dialog[open]")) askConsent(); }, 6000);
   }
-  $$("[data-consent]").forEach(function (b) { b.addEventListener("click", askConsent); });
+  $$("[data-consent]").forEach(function (b) { if (!FUNNEL) b.hidden = true; b.addEventListener("click", askConsent); });
 
   /* Ціни з config.js */
   function money(v) { return String(Math.round(v)).replace(/\B(?=(\d{3})+$)/g, "\u00a0") + "\u00a0€"; }

@@ -129,3 +129,6 @@
 .dark .sec.rain::before{background:radial-gradient(60% 60% at 50% 30%,rgba(12,2,4,.75),transparent)}
 .dark .foot{background:#060404;color:#A89A8C}
 .light .rich.rain .lead,.dark .rich.rain .lead{color:#fff}
+
+/* Затемнення під заголовком спецціни: купюри не заважають читати */
+@media(min-width:701px){#specina::before{content:"";position:absolute;inset:0;background:radial-gradient(56% 420px at 50% 130px,rgba(3,5,24,.86) 40%,transparent)}.dark #specina::before{background:radial-gradient(56% 420px at 50% 130px,rgba(12,2,4,.86) 40%,transparent)}}

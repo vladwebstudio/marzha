@@ -235,7 +235,9 @@ dialog::backdrop{background:rgba(3,6,28,.78)}
 .forw .man{width:100%}
 .facts{position:static;margin-top:28px}
 /* Спокійні секції: м'яке світло замість плаского кольору */
-.calm{background:radial-gradient(50% 42% at 12% 20%,rgba(40,74,230,.30),transparent),radial-gradient(44% 46% at 92% 78%,rgba(226,166,74,.13),transparent),#080D2C}
+.calm{background:linear-gradient(transparent calc(100% - 180px),#080D2C),radial-gradient(50% 42% at 12% 20%,rgba(40,74,230,.30),transparent),radial-gradient(44% 46% at 92% 78%,rgba(226,166,74,.13),transparent),#080D2C}
 .sec>.w{z-index:1}
 @media(max-width:1180px){.rain .h,.rain .lead{text-shadow:0 2px 22px rgba(0,2,20,.95),0 0 60px rgba(0,2,20,.9)}.rain .h .g{text-shadow:none}
 .sec.rain::before{content:"";position:absolute;inset:0;background:radial-gradient(60% 60% at 50% 40%,rgba(3,5,24,.72),transparent)}
+
+.ifw{display:grid;gap:22px;align-content:center}.ifw p{font-size:19px;line-height:1.45;color:#fff}

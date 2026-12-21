@@ -10,7 +10,7 @@
   var L = $("#c-l"), K = $("#c-k"), P = $("#c-p"), pile = $(".pile"), coins = [], shown = 0, tick;
   var plural = function (n, a, b, d) { var x = n % 10, y = n % 100; return x === 1 && y !== 11 ? a : x > 1 && x < 5 && (y < 12 || y > 14) ? b : d; };
   /* Гірка монет росте разом із сумою */
-  [[6, 8], [84, 22], [14, 78], [150, 4], [70, 96], [200, 44], [128, 74], [2, 150], [230, -14], [60, 166], [180, 120], [270, 30]].forEach(function (p, i) {
+  [[14, 178], [72, 188], [132, 176], [190, 189], [250, 178], [308, 188], [8, 104], [366, 177], [16, 30], [424, 188], [484, 178], [44, 140]].forEach(function (p, i) {
     var m = new Image(); m.src = X.root + "assets/img/coin.webp"; m.alt = ""; m.className = "off"; m.style.setProperty("--l", p[0] - 10 + "px"); m.style.setProperty("--t", p[1] + "px"); m.style.rotate = [-18, 12, 30, -34, 6, 22][i % 6] + "deg"; m.style.transitionDelay = i * 25 + "ms"; pile.appendChild(m); coins.push(m);
   });
   function count(to) {
