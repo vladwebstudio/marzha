@@ -173,3 +173,29 @@
 .kt.big h3{font-size:46px;color:transparent!important;background:var(--goldt);-webkit-background-clip:text;background-clip:text;padding-top:.06em}.kt.big li{border-color:rgba(255,255,255,.16)}
 @media(min-width:900px){.kit{grid-template-columns:1fr 1fr;gap:26px}.kt.big{grid-column:1/3;grid-template:auto/1.25fr 1fr;align-items:center}.kt.big .pic{padding:30px 0 30px 26px}.kt.big .tx{padding:30px 44px 30px 34px}.kt.big li{font-size:20px;padding-block:11px 11px}.kt.big li::before{top:10px}}
 @media(max-width:759px){.kit{gap:14px;margin-top:20px}.kt{border-radius:20px}.kt .tx{padding:16px 18px 18px}.kt h3{font-size:31px;margin-bottom:6px}.kt.big h3{font-size:36px}.kt li{padding-block:8px}.kt.big .pic{padding:14px 14px 0}.kt.big .pic img{max-width:320px}.kt .doc{padding:12px 12px 0}}
+/* ШІ-аналіз дзвінків: приклад картки розмови та ціна */
+.aig{display:grid;gap:22px;margin-top:40px}
+.ail{display:grid;gap:12px;align-content:stretch}
+.ail li{border-radius:20px;padding:18px 22px;background:#fff;color:var(--sub);border:1.5px solid #EDBD63;box-shadow:var(--gl);line-height:1.35;display:grid;align-content:center}
+.ail b{font:800 31px/1.05 var(--x);text-transform:uppercase;color:#1230B8;margin-bottom:4px}.dark .ail b{color:#8A1027}
+.call{border-radius:26px;padding:26px 26px 20px;color:#fff;background:linear-gradient(rgba(6,10,40,.35),rgba(6,10,40,.6)),url(../img/satin-night.webp) center/cover #0A1036;border:2px solid #EDBD63;box-shadow:0 30px 70px rgba(6,12,60,.4)}
+.dark .call{background:linear-gradient(rgba(10,6,6,.3),rgba(10,6,6,.55)),url(../img/satin-onyx.webp) center/cover #0B0909}
+.call figcaption{display:flex;justify-content:space-between;align-items:center;gap:12px;font-weight:600}
+.call figcaption b{font:800 44px/1 var(--x);background:var(--goldt);-webkit-background-clip:text;background-clip:text;color:transparent}
+.wv{width:100%;height:56px;margin:14px 0 8px;display:block}.wv rect{fill:#EDBD63}.wv .bad{fill:#FF6B7D}
+.call li{display:grid;grid-template-columns:62px 1fr;gap:10px;padding:10px 0;border-top:1px solid rgba(255,255,255,.16);line-height:1.35}
+.call time{font-weight:700;color:#EDBD63}.call li.bad,.call .bad time{color:#FF9CA8}
+.call p{margin-top:8px;padding:14px 16px;border-radius:14px;background:var(--gold);color:#1A1002;line-height:1.35}
+.call small{display:block;margin-top:10px;font-size:15px;color:#C9D1F2}.dark .call small{color:#C9BCB0}
+.aip{display:grid;gap:14px;margin-top:24px;text-align:center}
+.aip div{border-radius:22px;padding:20px 14px;background:#fff;color:var(--ink);border:1.5px solid #EDBD63;box-shadow:var(--gl)}
+.aip .z{background:var(--gold);color:#1A1002}
+.aip span,.aip i{display:block;font-style:normal;font-weight:600;line-height:1.3}.aip b{display:block;font:800 68px/1 var(--x);margin:4px 0}
+.aip div:not(.z) b{color:#1836C8}.dark .aip div:not(.z) b{color:#8A1027}
+.lead.sm{font-size:17px;margin-top:20px;max-width:44em;text-wrap:balance}
+.aic{margin:18px 10px 4px;padding:12px 14px;border-radius:16px;font-weight:600;line-height:1.3;background:var(--gold);color:#1A1002}.aic b{display:block;font:800 32px/1.1 var(--x);text-transform:uppercase}
+.pk li.ext::before{background:none;border:2px solid var(--ck);content:"+";font:700 17px/16px var(--s);text-align:center;color:var(--ck)}
+@media(min-width:900px){.aig{grid-template-columns:1fr 1.05fr;gap:28px}.aip{grid-template-columns:repeat(3,1fr);gap:22px}}
+@media(max-width:759px){.aig{gap:14px;margin-top:22px}.ail{gap:8px}.ail li{padding:13px 16px;border-radius:16px;font-size:16.5px}.ail b{font-size:25px;margin:0}.call{padding:18px 16px 14px;border-radius:20px}.call figcaption b{font-size:38px}.wv{height:44px}.call li{padding:8px 0;grid-template-columns:54px 1fr}
+  .costs{align-items:stretch}.aip{gap:8px;margin-top:14px}.aip div{display:grid;grid-template-columns:auto 1fr;gap:0 14px;align-items:center;text-align:left;padding:10px 18px;border-radius:16px}.aip b{grid-row:1/3;font-size:46px;min-width:94px;margin:0;order:-1}.aip span{align-self:end}.aip i{align-self:start}.aic b{font-size:28px}.lead.sm{font-size:16px}}
+@media(min-width:980px){.costs{align-items:start}}
