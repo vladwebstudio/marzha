@@ -1,4 +1,4 @@
-/* Ядро: події, мітки реклами, згода, валюта, липка кнопка, відправка заявок */
+/* Ядро: події, мітки реклами, згода, ціни, анімації, відправка заявок */
 (function () {
   "use strict";
   var C = window.DC, D = document, W = window;
@@ -47,7 +47,7 @@
       t = 0;
       var h = D.documentElement.scrollHeight - innerHeight, y = h > 0 ? scrollY / h * 100 : 100;
       while (marks.length && y >= marks[0]) once("scroll_" + marks.shift(), { page: page });
-      var top = $(".top"); if (top) top.classList.toggle("on", scrollY > 8);
+     
     });
   }, { passive: true });
   if ("IntersectionObserver" in W) {
@@ -103,26 +103,15 @@
   }
   $$("[data-consent]").forEach(function (b) { b.addEventListener("click", askConsent); });
 
-  /* Гроші й перемикач EUR / грн */
-  var cur = get("d_cur") === "UAH" ? "UAH" : "EUR";
-  function money(eur, c) {
-    c = c || cur; var v = c === "UAH" ? Math.round(eur * C.eurUah / 100) * 100 : Math.round(eur);
-    return String(v).replace(/\B(?=(\d{3})+$)/g, "\u00a0") + "\u00a0" + (c === "UAH" ? "грн" : "€");
-  }
-  function price(k) { var p = C.plans[k]; return (p.from ? "від " : "") + money(p.price); }
-  function paint(r) {
-    $$("[data-price]", r).forEach(function (e) { e.textContent = price(e.dataset.price); });
-    $$("[data-half]", r).forEach(function (e) { e.textContent = money(C.plans[e.dataset.half].price / 2); });
-    $$("[data-support]", r).forEach(function (e) { e.textContent = money(C.plans[e.dataset.support].support); });
-    $$("[data-audit]", r).forEach(function (e) { e.textContent = money(C.audit.price); });
-    $$("[data-cur]").forEach(function (b) { b.setAttribute("aria-pressed", String(b.dataset.cur === cur)); });
-    $$("[data-rate]").forEach(function (e) { e.hidden = cur !== "UAH"; e.textContent = "Орієнтовно, за курсом " + C.eurUah + " грн за євро. Рахунок виставляю в євро."; });
-  }
-  D.addEventListener("click", function (e) {
-    var b = e.target.closest("[data-cur]"); if (!b) return;
-    cur = b.dataset.cur; set("d_cur", cur); paint(); D.dispatchEvent(new Event("cur"));
-  });
+  /* Ціни з config.js */
+  function money(v) { return String(Math.round(v)).replace(/\B(?=(\d{3})+$)/g, "\u00a0") + "\u00a0€"; }
+  $$("[data-price]").forEach(function (e) { var k = e.dataset.price.split("."); e.textContent = money(C.plans[k[0]][k[1]]); });
 
+  /* Поява блоків, анімація двох фіналів, рух картинки за курсором */
+  if ("IntersectionObserver" in W) {
+    var ro = new IntersectionObserver(function (es) { es.forEach(function (e) { if (e.isIntersecting) { e.target.classList.add(e.target.classList.contains("fin") ? "go" : "in"); if (e.target.classList.contains("fin")) e.target.classList.add("in"); ro.unobserve(e.target); } }); }, { threshold: 0.12 });
+    $$(".rv,.fin").forEach(function (e) { ro.observe(e); });
+  } else D.documentElement.classList.remove("js");
   /* Заявка: повертає проміс, успіх лише коли сервер відповів ok */
   function send(d) {
     d.sid = sid; d.utm = utm;
@@ -150,7 +139,6 @@
     e.textContent = parts.join(", ");
   });
 
-  W.D = { $: $, $$: $$, get: get, set: set, json: json, uid: uid, root: root, page: page, track: track, once: once, money: money, price: price, paint: paint, send: send, utmLine: utmLine, tg: tg, okContact: okContact, openDlg: openDlg, utm: utm };
-  paint();
+  W.D = { $: $, $$: $$, get: get, set: set, json: json, uid: uid, root: root, page: page, track: track, once: once, money: money, send: send, utmLine: utmLine, tg: tg, okContact: okContact, openDlg: openDlg, utm: utm };
   track("page", { page: page });
 })();
