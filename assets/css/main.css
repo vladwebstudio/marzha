@@ -74,8 +74,8 @@ button,input,select,textarea{font:inherit;color:inherit}
 .seg button[aria-pressed=true],.seg button[aria-selected=true]{background:var(--white);color:#0A1F18}
 .way .seg{display:flex}.way .seg button{flex:1}
 .way ol{position:relative;margin-top:20px}
-.way ol::before{content:"";position:absolute;left:11px;top:14px;bottom:30px;width:2px;background:var(--rule)}
-.way .fill{position:absolute;left:11px;top:14px;width:2px;height:calc((100% - 44px)*var(--p,0));background:var(--gold);transition:height .55s cubic-bezier(.6,0,.2,1)}
+.way ol::before{content:"";position:absolute;left:11px;top:14px;bottom:50px;width:2px;background:var(--rule)}
+.way .fill{position:absolute;left:11px;top:14px;width:2px;height:calc((100% - 64px)*var(--p,0));background:var(--gold);transition:height .55s cubic-bezier(.6,0,.2,1)}
 .way li.st{position:relative;padding:0 0 18px 40px;min-height:62px;opacity:.66;transition:opacity .3s}
 .way li.st::before{content:"";position:absolute;left:4px;top:7px;width:12px;height:12px;border-radius:50%;background:var(--night);border:2px solid var(--rule);transition:.3s}
 .way li.st.ok{opacity:1}
@@ -217,3 +217,6 @@ dialog::backdrop{background:rgba(4,24,18,.72)}
 .me-line img{width:76px;height:76px;border-radius:50%;flex:none}
 .steps+.note,.steps+.lead{margin-top:24px}
 .steps .when{text-wrap:balance}
+
+/* Ноутбуки з низьким екраном: кнопка лишається на першому екрані */
+@media(min-width:960px){.hero{padding-top:min(5vw,5vh)}.hero h1{font-size:clamp(60px,min(7.8vw,11.6vh),112px)}.ck{left:auto;right:16px;bottom:16px;max-width:400px}}
