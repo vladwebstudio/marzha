@@ -10,7 +10,7 @@
     };
   });
   $("[data-back]", dlg).style.visibility = "hidden"; $(".bar", dlg).style.visibility = "hidden";
-  var MODE = { full: "половина на старті, половина після запуску", hold: "завдаток на консультації, решта до старту", now: "повна оплата на консультації" };
+  var MODE = { full: "половина на старті, половина після запуску", hold: "бронювання на консультації, решта до старту", now: "повна оплата на консультації" };
   function form(k, m) {
     var p = C.plans[k], sum = p[m], first = m === "full" ? sum / 2 : m === "hold" ? C.deposit : sum, link = p.pay[m];
     body.innerHTML = '<div class="step"><h2>Пакет «' + p.name + '»</h2><p class="pick"><b>' + X.money(sum) + "</b>, " + MODE[m] + ". Зараз до сплати <b>" + X.money(first) + '</b>.</p><p class="sub">Спершу надішлю договір, потім рахунок.</p><form novalidate><label class="fld">Ім’я<input name="name" autocomplete="given-name" maxlength="60"></label><label class="fld">Telegram або телефон<input name="contact" autocapitalize="none" spellcheck="false" maxlength="80" placeholder="@nickname або +380…"></label><label class="hp" aria-hidden="true">Не заповнюйте<input name="site" tabindex="-1" autocomplete="off"></label><label class="chk"><input type="checkbox" name="ok"><span>Приймаю <a href="' + X.root + 'oferta/" target="_blank">умови співпраці</a> й <a href="' + X.root + 'privacy/" target="_blank">політику конфіденційності</a></span></label><p class="err" role="alert" hidden></p><button class="btn full" type="submit">' + (link ? "Перейти до оплати" : "Отримати рахунок") + "</button></form></div>";
