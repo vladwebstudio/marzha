@@ -14,7 +14,7 @@
   var conf = $("#t-conf");
   if (C.backendV2) { conf.href = "https://t.me/" + C.bot + "?start=" + L.id; conf.textContent = "Отримати нагадування в Telegram"; }
   else conf.href = X.tg("Добрий день! Це " + L.name + ". Підтверджую консультацію" + (L.label ? ": " + L.label + " (Київ)" : ", підберімо час") + ".");
-  if (!L.slot) { $("#t-slot").textContent = "Час підберемо в Telegram"; $("#t-cal").hidden = true; return; }
+  if (!L.slot) { $("#t-slot").parentNode.textContent = "Час підберемо разом у Telegram. Розмова триває 30–40 хвилин."; $("#t-cal").hidden = true; return; }
   $("#t-slot").textContent = L.label;
   var s = new Date(L.slot), e = new Date(+s + 40 * 6e4), f = function (d) { return d.toISOString().replace(/[-:]|\.\d{3}/g, ""); };
   var ti = "Консультація «Дійшло» з Владиславом", de = "30–40 хвилин. Посилання на дзвінок надійде в Telegram від @" + C.telegram;
