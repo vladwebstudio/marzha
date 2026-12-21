@@ -2,7 +2,7 @@
    Після зміни залийте файл на GitHub, сторінки оновляться самі. */
 window.DC = {
   brand: "Маржа",
-  telegram: "vlad_dev_studio",
+  telegram: "vlad_clickk",
   // Приймач заявок (Google Apps Script): рядок у таблиці + повідомлення в Telegram-бот
   endpoint: "https://script.google.com/macros/s/AKfycbwkIE9_B8VEwQ9vHVrvmvn1KaCWAZZPSEy57xEGejiTiN4Y0tMnAEtXx9bSYD4VfMQ/exec",
   // true лише після оновлення скрипта до версії 3: вільний час береться з бота розкладу, зайнятий час зникає сам

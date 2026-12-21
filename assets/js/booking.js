@@ -36,7 +36,6 @@
   }
   function hm(d) { var p = parts(d); return String(p.hour).padStart(2, "0") + ":" + String(p.minute).padStart(2, "0"); }
   function label(iso) { var p = parts(new Date(iso)), u = new Date(Date.UTC(p.year, p.month - 1, p.day)); return DAY[u.getUTCDay()] + ", " + p.day + " " + MON[p.month - 1] + ", " + String(p.hour).padStart(2, "0") + ":" + String(p.minute).padStart(2, "0"); }
-  function local(iso) { var d = new Date(iso), p = parts(d); return d.getHours() === p.hour ? "" : String(d.getHours()).padStart(2, "0") + ":" + String(d.getMinutes()).padStart(2, "0"); }
   function segment() { return /^(4|Понад 10)/.test(A.team || "") ? "A" : /^(До 20|Поки)/.test(A.leads || "") ? "C" : "B"; }
   function hint() { return { "Я сам або сама": "програма «Без втрат», Самостійно або Разом", "1–3 менеджери": "програма «Без втрат», Разом або Під ключ", "4–10 менеджерів": "«Автопілот», Контроль", "Понад 10 менеджерів": "«Автопілот», Масштаб" }[A.team] || ""; }
   function save() { X.set("d_form", JSON.stringify(A), sessionStorage); }
@@ -101,7 +100,7 @@
   /* Крок 6. Час */
   function time() {
     var d = picked(); if (!d) { i--; return draw(); }
-    el('<h2>Оберіть час</h2><p class="sub"><b>' + d.w + ", " + d.n + '</b>, час за Києвом.</p><div class="slots">' + d.s.map(function (x) { var iso = x.toISOString(), l = local(iso); return '<button class="slot" type="button" data-s="' + iso + '" aria-pressed="' + (iso === A.slot) + '">' + hm(x) + (l ? "<small>у вас " + l + "</small>" : "") + "</button>"; }).join("") + '</div><button class="link" type="button" data-prev>Обрати інший день</button>' + other("Жодна година не підходить?"));
+    el('<h2>Оберіть час за Києвом</h2><p class="sub"><b>' + d.w + ", " + d.n + '</b></p><div class="slots">' + d.s.map(function (x) { var iso = x.toISOString(); return '<button class="slot" type="button" data-s="' + iso + '" aria-pressed="' + (iso === A.slot) + '">' + hm(x) + "</button>"; }).join("") + '</div><button class="link" type="button" data-prev>Обрати інший день</button>' + other("Жодна година не підходить?"));
     no(); $("[data-prev]", body).onclick = prev;
     $$(".slot", body).forEach(function (b) { b.onclick = function () { A.slot = b.dataset.s; save(); i++; draw(); }; });
   }
@@ -109,8 +108,8 @@
   function esc(t) { var x = document.createElement("i"); x.textContent = t; return x.innerHTML; }
   function review() {
     if (!A.slot || !picked()) { i = Q.length + 1; return draw(); }
-    var lab = label(A.slot), l = local(A.slot);
-    el('<h2>Перевірте запис</h2><dl class="rev"><div><dt>День і час</dt><dd>' + lab + " за Києвом" + (l ? "<br>у вас " + l : "") + "</dd></div><div><dt>Ім’я</dt><dd data-clarity-mask=\"true\">" + esc(A.name.trim()) + "</dd></div><div><dt>Контакт</dt><dd data-clarity-mask=\"true\">" + esc(A.contact.trim()) + '</dd></div></dl><p class="err" role="alert" hidden></p><button class="btn full" type="button" data-send>Надіслати запис</button><button class="link" type="button" data-prev>Змінити день або час</button>');
+    var lab = label(A.slot);
+    el('<h2>Перевірте запис</h2><dl class="rev"><div><dt>День і час</dt><dd>' + lab + " за Києвом" + "</dd></div><div><dt>Ім’я</dt><dd data-clarity-mask=\"true\">" + esc(A.name.trim()) + "</dd></div><div><dt>Контакт</dt><dd data-clarity-mask=\"true\">" + esc(A.contact.trim()) + '</dd></div></dl><p class="err" role="alert" hidden></p><button class="btn full" type="button" data-send>Надіслати запис</button><button class="link" type="button" data-prev>Змінити день або час</button>');
     $("[data-prev]", body).onclick = function () { i = Q.length + 1; dir = "back"; draw(); };
     $("[data-send]", body).onclick = function () {
       if (sending) return; sending = true; var b = this, iso = A.slot; b.disabled = true; b.textContent = "Надсилаю…";
