@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+Sitemap: https://vladwebstudio.github.io/diishlo/sitemap.xml
