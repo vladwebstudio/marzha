@@ -132,3 +132,43 @@
 
 /* Затемнення під заголовком спецціни: купюри не заважають читати */
 @media(min-width:701px){#specina::before{content:"";position:absolute;inset:0;background:radial-gradient(56% 420px at 50% 130px,rgba(3,5,24,.86) 40%,transparent)}.dark #specina::before{background:radial-gradient(56% 420px at 50% 130px,rgba(12,2,4,.86) 40%,transparent)}}
+/* Телефон: коротші картки, без повторів */
+@media(max-width:759px){
+  .who .say b{font-size:42px}.who .say p{margin-top:8px;font-size:18px}
+  .bl .pr{display:none}.bl header{padding:12px 14px 14px;gap:7px;border-radius:16px}.bl header h3{font-size:29px}
+  .bl .do{padding:12px 10px 8px}.bl .you{padding:10px 14px}.bl .rs{padding:14px 16px;min-height:0;margin-top:8px}.bl .rs::before{display:none}.bl .rs em{margin-bottom:6px}.bl .rs br{display:none}.bl .rs em{display:block;width:max-content}
+  .blocks{gap:16px;margin-top:26px}
+  .get{gap:20px 14px;margin-top:26px}.get .o{width:104px;margin-bottom:18px}.get li{font-size:16.5px;line-height:1.3}
+  .tp-top img{max-width:290px;margin-inline:auto}.tpl{gap:12px;margin-top:18px}.tpl ul{gap:7px;padding:8px;border-radius:18px}.tpl li{min-height:50px;padding:9px 14px 9px 50px}.tpl li::before{left:12px}
+  .pk section:not(:first-child) li.no{display:none}.plate{padding:12px 12px 26px}.plate h3{font-size:46px}
+  .costs{gap:18px;margin-top:26px}.cost .pz{padding-top:28px}.cost .pz b{font-size:66px;margin:2px 0 10px}.cost .now{margin-top:14px}
+  .gifts{gap:12px;margin-top:28px}.gift{display:grid;grid-template-columns:76px 1fr;gap:0 14px;align-items:center;text-align:left;padding:14px 16px 14px 12px;border-radius:18px}
+  .gift>img{position:static;width:76px;margin:0;grid-row:1/3}.gift h3{align-self:end}.gift p{align-self:start}
+}
+/* Темний пакет: золоті заголовки груп, щоб не зливались із тлом */
+.t3.pk h4{background:var(--gold);color:#1A1002;box-shadow:inset 0 1px 0 rgba(255,255,255,.7),0 6px 18px rgba(0,0,0,.35)}
+.t3 .plate{box-shadow:inset 0 0 0 2px #EDBD63}
+.t3.pk>section,.t3.cost{border-color:#EDBD63}
+.tpl ul:nth-child(3) li{box-shadow:inset 0 0 0 1.5px rgba(240,195,106,.75)}
+@media(min-width:900px){.tp-top img{transform:scale(1.1);transform-origin:60% 50%}}
+/* Зрозуміла ціна: скільки зараз, скільки потім, скільки економія */
+.cost{position:relative}.rib{position:absolute;right:-4px;top:-14px;z-index:2;font:700 16px/1 var(--s);padding:8px 16px;border-radius:20px;background:linear-gradient(100deg,#0D2399,#3F68FF);color:#fff;box-shadow:0 8px 20px rgba(10,20,90,.35)}
+.dark .rib{background:linear-gradient(100deg,#6E0A1D,#D9334F)}.rib.max,.dark .rib.max{background:var(--gold);color:#1A1002}
+.cost .pz p{min-height:0;margin-bottom:14px}.cost .pz>p:first-child{margin:0}.cost .pz b+p{margin-top:-6px}.cost .pz s{opacity:1;color:inherit;margin:0 4px 0 0;font-size:inherit;text-decoration-thickness:2px;opacity:.7}
+@media(min-width:980px){.cost.t2,.cost.t3{margin-block:-10px;padding-block:22px 30px}.cost.t2{box-shadow:0 0 0 3px #3F68FF,var(--gl)}.dark .cost.t2{box-shadow:0 0 0 3px #D9334F,var(--gl)}.cost.t3{box-shadow:0 0 0 3px #EDBD63,var(--gl)}}
+/* Готові шаблони: одна велика картка CRM і дві зі справжніми сторінками */
+.rain .h span{text-shadow:none}
+.rich .lead{text-wrap:balance}
+.kit{display:grid;gap:20px;margin-top:36px}
+.kt{border-radius:26px;background:#fff;color:var(--ink);overflow:hidden;border:2px solid #EDBD63;box-shadow:0 26px 60px rgba(0,4,40,.35);display:grid;grid-template-rows:auto 1fr}
+.kt .pic{background:linear-gradient(150deg,#C9D5FF,#EEF2FF 60%,#D7DFFB);display:grid;place-items:end center;overflow:hidden}
+.dark .kt .pic{background:linear-gradient(150deg,#E9C98E,#FFF3DC 60%,#F0D6A4)}
+.kt .doc{padding:18px 14px 0}.kt .doc img{width:100%;max-width:520px;display:block}
+.kt .tx{padding:22px 26px 26px}.kt h3{font:800 38px/1 var(--x);text-transform:uppercase;color:#1230B8;margin-bottom:14px}.dark .kt h3{color:#8A1027}
+.kt li{position:relative;padding:9px 0 9px 40px;font-weight:600;line-height:1.3;border-top:1px solid #E1E6F5}.kt li:first-child{border-top:0}.dark .kt li{border-color:#EFE3D2}
+.kt li::before{content:"";position:absolute;left:0;top:7px;width:27px;height:27px;border-radius:50%;background:#EDBD63 url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%231A1002' stroke-width='3.4' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M6.5 12.5l3.6 3.6 7.4-8'/%3E%3C/svg%3E") center/19px no-repeat}
+.kt.big{background:var(--navy) url(../img/satin-night.webp) center/cover;color:#fff}.dark .kt.big{background:#1A0A0E url(../img/satin-onyx.webp) center/cover}
+.kt.big .pic{background:none!important;overflow:visible;place-items:center;padding:20px 10px 6px}.kt.big .pic img{width:100%;max-width:640px;filter:drop-shadow(0 34px 40px rgba(0,0,20,.55))}
+.kt.big h3{font-size:46px;color:transparent!important;background:var(--goldt);-webkit-background-clip:text;background-clip:text;padding-top:.06em}.kt.big li{border-color:rgba(255,255,255,.16)}
+@media(min-width:900px){.kit{grid-template-columns:1fr 1fr;gap:26px}.kt.big{grid-column:1/3;grid-template:auto/1.25fr 1fr;align-items:center}.kt.big .pic{padding:30px 0 30px 26px}.kt.big .tx{padding:30px 44px 30px 34px}.kt.big li{font-size:20px;padding-block:11px 11px}.kt.big li::before{top:10px}}
+@media(max-width:759px){.kit{gap:14px;margin-top:20px}.kt{border-radius:20px}.kt .tx{padding:16px 18px 18px}.kt h3{font-size:31px;margin-bottom:6px}.kt.big h3{font-size:36px}.kt li{padding-block:8px}.kt.big .pic{padding:14px 14px 0}.kt.big .pic img{max-width:320px}.kt .doc{padding:12px 12px 0}}

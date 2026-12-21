@@ -5,7 +5,7 @@ window.DC = {
   telegram: "vlad_dev_studio",
   // Приймач заявок (Google Apps Script): рядок у таблиці + повідомлення в Telegram-бот
   endpoint: "https://script.google.com/macros/s/AKfycbwkIE9_B8VEwQ9vHVrvmvn1KaCWAZZPSEy57xEGejiTiN4Y0tMnAEtXx9bSYD4VfMQ/exec",
-  // true лише після оновлення скрипта до версії 2 (зайняті години, події, нагадування клієнту)
+  // true лише після оновлення скрипта до версії 3: вільний час береться з бота розкладу, зайнятий час зникає сам
   backendV2: false,
   bot: "oplacheno_leads_bot",
 
@@ -14,19 +14,19 @@ window.DC = {
   ga4Id: "",
   clarityId: "zwqxeg1e3q",
 
-  // Години консультацій за Києвом. days: 1 = понеділок … 7 = неділя
+  // Звичайні години за Києвом, поки не підключено бота розкладу. days: 1 = понеділок … 7 = неділя
   schedule: { days: [1, 2, 3, 4, 5], times: ["11:00", "13:00", "15:00", "17:00", "19:00"], showDays: 6, minHoursAhead: 12 },
 
   // Пакети, EUR. full: звичайна ціна; hold: із бронюванням на консультації; now: повна оплата на консультації.
   // pay: посилання WayForPay для кожного варіанта. Порожньо = кнопка надсилає запит на рахунок.
   deposit: 200,
   plans: {
-    self:   { name: "Самостійно", full: 900,  hold: 850,  now: 790,  pay: {} },
-    duo:    { name: "Разом",      full: 1500, hold: 1400, now: 1290, pay: {} },
-    done:   { name: "Під ключ",   full: 2200, hold: 2050, now: 1890, pay: {} },
-    team:   { name: "Контроль",   full: 3500, hold: 3300, now: 2990, pay: {} },
-    auto:   { name: "Автопілот",  full: 5500, hold: 5200, now: 4900, pay: {} },
-    scale:  { name: "Масштаб",    full: 7900, hold: 7500, now: 6900, pay: {} }
+    self:   { name: "Самостійно", full: 790, hold: 740, now: 690,  pay: {} },
+    duo:    { name: "Разом",      full: 1100, hold: 1000, now: 950, pay: {} },
+    done:   { name: "Під ключ",   full: 1700, hold: 1550, now: 1450, pay: {} },
+    team:   { name: "Контроль",   full: 2200, hold: 2000, now: 1900, pay: {} },
+    auto:   { name: "Автопілот",  full: 2900, hold: 2650, now: 2500, pay: {} },
+    scale:  { name: "Масштаб",    full: 4200, hold: 3850, now: 3600, pay: {} }
   },
 
   // Кейс на воронці. Заповнюйте лише реальними даними з письмового дозволу клієнта: блок з'явиться сам.

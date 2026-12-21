@@ -119,7 +119,7 @@
     var ctl = new AbortController(), tm = setTimeout(function () { ctl.abort(); }, 20000);
     return fetch(C.endpoint, { method: "POST", headers: { "Content-Type": "text/plain;charset=utf-8" }, body: JSON.stringify(d), signal: ctl.signal })
       .then(function (r) { return r.json(); })
-      .then(function (j) { clearTimeout(tm); if (!j || !j.ok) throw new Error("bad"); return j; });
+      .then(function (j) { clearTimeout(tm); if (!j || !j.ok) { var e = new Error("bad"); e.code = j && j.error; throw e; } return j; });
   }
   function utmLine() { return Object.keys(utm).filter(function (k) { return k.indexOf("utm_") === 0; }).map(function (k) { return utm[k]; }).join(" / ") || (utm.fbclid ? "fb/ig" : "без мітки"); }
   function tg(text) { return "https://t.me/" + C.telegram + (text ? "?text=" + encodeURIComponent(text) : ""); }
