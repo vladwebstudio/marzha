@@ -1,0 +1,65 @@
+/* Кейси: два настрої, сапфір і вино, під фото героя */
+.demo{position:sticky;top:0;z-index:20;padding:9px 16px;background:#F0C36A;color:#1A1002;text-align:center;font-size:16px;line-height:1.35}
+.top{display:flex;justify-content:space-between;align-items:center;gap:16px}.top .link{color:#fff}
+.mk{position:absolute;left:14px;top:14px;padding:5px 12px;border-radius:8px;background:#F0C36A;color:#1A1002;font-size:16px;line-height:1.3;z-index:2}
+.sap{--t1:#0B1E63;--t2:#07103A;--acc:#6E90FF}.win{--t1:#4A0D18;--t2:#1C060B;--acc:#FF8B9C}
+/* Список */
+.ki{background:radial-gradient(60% 90% at 78% 0,rgba(40,74,230,.45),transparent),#060A1F;padding:12px 0 clamp(34px,5vw,64px)}
+.ki h1{font:800 clamp(58px,11.4vw,176px)/.88 var(--x);text-transform:uppercase;margin-top:clamp(26px,5vw,64px)}.ki h1 span{display:block}
+.ki .lead{text-align:left;margin:22px 0 0}
+.kl0{background:linear-gradient(#060A1F,#080D2C);padding-bottom:var(--sec)}
+.kl0>.w{display:grid;gap:clamp(18px,2.6vw,34px)}
+.kc{border-radius:26px;overflow:hidden;background:linear-gradient(120deg,var(--t2),var(--t1));box-shadow:0 30px 80px rgba(0,2,20,.5)}
+.kc>a{display:grid;text-decoration:none;color:inherit}
+.kc .ph{position:relative;overflow:hidden;min-height:100%}.kc .ph img{width:100%;height:100%;object-fit:cover;transition:transform .6s cubic-bezier(.2,.8,.2,1)}
+.kc>a:hover .ph img{transform:scale(1.03)}.kc>a:hover .btn{background-position:85% 0}
+.pl{position:absolute;left:50%;top:50%;width:84px;height:84px;margin:-42px;border-radius:50%;background:rgba(255,255,255,.94);box-shadow:0 14px 40px rgba(0,0,20,.45);display:block}
+.pl::after{content:"";position:absolute;left:33px;top:25px;border:solid transparent;border-width:17px 0 17px 27px;border-left-color:#0C1540}
+.kc .pl{left:26%}
+.kc .kt{padding:clamp(22px,3.2vw,46px);display:flex;flex-direction:column;align-items:flex-start;justify-content:center;gap:10px}
+.kc h2{font:800 clamp(38px,4vw,58px)/.96 var(--x);text-transform:uppercase}.wh{color:#D5DCF6}
+.nums{display:flex;gap:clamp(20px,3vw,44px);margin:6px 0 2px}.nums span{display:block;font-size:16px;color:#D5DCF6}
+.nums b{display:block;font:800 clamp(76px,8.6vw,126px)/.86 var(--x);color:rgba(255,255,255,.5)}.nums .to b{color:transparent;background:var(--goldt);-webkit-background-clip:text;background-clip:text;padding-top:.05em;margin-top:-.05em}
+.kc .btn{margin-top:14px}
+.kc.me{--t1:#141F5C;--t2:#0A1138;box-shadow:inset 0 0 0 2px #EDBD63}.kc.me .kt{align-items:center;text-align:center;padding-block:clamp(34px,5vw,64px)}.kc.me p{max-width:30em;color:#D5DCF6}
+@media(min-width:900px){.kc>a{grid-template-columns:1.42fr 1fr}.kc:nth-child(even)>a{grid-template-columns:1fr 1.42fr}.kc:nth-child(even) .ph{order:2}}
+@media(max-width:899px){.kc .ph{aspect-ratio:16/10}.kc .ph img{object-position:78% 50%}.pl{width:66px;height:66px;margin:-33px}.pl::after{left:26px;top:19px;border-width:14px 0 14px 22px}.kc .btn{width:100%}}
+/* Перший екран кейса */
+main.sap,main.win{background:var(--t2)}
+.kh{position:relative;overflow:hidden;isolation:isolate;background:var(--t2)}
+.kh .w{display:flex;flex-direction:column}.kh .top{padding-top:10px}
+.kh h1{font:800 clamp(60px,9.4vw,146px)/.88 var(--x);text-transform:uppercase}.kh h1 span{display:block}
+.kh .ni{font-weight:600;font-size:clamp(17px,1.5vw,20px);margin-bottom:14px}.kh .ld{font-size:clamp(19px,1.9vw,25px);line-height:1.35;margin-top:18px;max-width:22em}
+@media(min-width:900px){.kh .w{min-height:min(82svh,820px)}.kh .tx{margin:auto 0;padding-bottom:40px}.kh .bgp{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:60% 30%;z-index:-2}.kh::before{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(90deg,var(--t2) 6%,transparent 62%),linear-gradient(var(--t2),transparent 22%),linear-gradient(transparent 70%,var(--t2))}}
+@media(max-width:899px){.kh{display:flex;flex-direction:column}.kh .bgp{order:2;aspect-ratio:4/3;object-fit:cover;object-position:78% 40%;-webkit-mask:linear-gradient(transparent,#000 16%,#000 80%,transparent);mask:linear-gradient(transparent,#000 16%,#000 80%,transparent);margin-top:-14px}.kh .tx{margin-top:18px}}
+/* До і після */
+.kr{background:linear-gradient(var(--t2),var(--t1))}
+.tb{max-width:940px;margin:36px auto 0}
+.ba{display:grid;grid-template-columns:1.2fr 1fr 1fr;gap:12px;align-items:baseline;padding:16px 0;border-top:1px solid rgba(255,255,255,.18);font-size:clamp(18px,1.8vw,22px)}
+.ba i,.ba b{font:800 clamp(30px,4.2vw,54px)/1 var(--x);font-style:normal}.ba i{color:rgba(255,255,255,.62)}.ba b{color:#F6D389}
+.ba.big{align-items:end}.ba.big i,.ba.big b{font-size:clamp(72px,12vw,150px);line-height:.86}.ba.hd{border:0;padding:0 0 8px}.ba.hd i,.ba.hd b{font:600 18px/1.3 var(--s);color:#fff}
+/* Де губились */
+.kl{display:grid;gap:30px}.kl .h{text-align:left}.kl .p1{margin-top:16px;font-size:19px;line-height:1.5;max-width:34em}
+@media(min-width:900px){.kl{grid-template-columns:1fr 1.1fr;gap:64px;align-items:center}}
+.fb{display:grid;gap:20px}.fb h3{font-size:18px;margin-bottom:6px}.fb div{display:grid;grid-template-columns:1fr 52px;gap:12px;align-items:center}.fb div+div{margin-top:3px}
+.fb i{display:block;height:20px;width:var(--w);border-radius:0 4px 4px 0;background:#A9B3D6}.fb .b1 i{height:26px;background:#1E40E0}.win .fb .b1 i{background:#B3203F}
+.js .fb i{width:0}.js .fb.in i{width:var(--w);transition:width .8s cubic-bezier(.2,.8,.2,1) .2s}
+.fb b{font-size:18px;font-variant-numeric:tabular-nums}.fb .b1 b{font-size:22px}
+.lg{display:flex;align-items:center;gap:8px;margin-top:18px;font-weight:600}.lg i{width:18px;height:18px;border-radius:4px;background:#A9B3D6}.lg .l1{background:#1E40E0;margin-left:14px}.win .lg .l1{background:#B3203F}
+/* Тижні */
+.wk{display:grid;gap:26px;margin-top:40px}.wk li{border-top:3px solid #EDBD63;padding-top:16px}.wk time{color:#F6D389;font-weight:600}.wk h3{font:800 32px/1 var(--x);text-transform:uppercase;margin:6px 0 8px}.wk p{color:#D5DCF6;font-size:17px}
+@media(min-width:900px){.wk{grid-template-columns:repeat(3,1fr)}.wk.n4{grid-template-columns:repeat(4,1fr)}}
+.kx{--from:#080D2C;--to:var(--t2)}.win .kx{--satin:url(../img/satin-wine.webp)}.win .calm{background:#1C060B}.win .kx{--from:#1C060B}
+/* Слова клієнта */
+.kq{background:linear-gradient(var(--t1),var(--t2));padding-top:0}.kq .w{display:grid;gap:30px}.kq blockquote{margin:0;font-size:clamp(24px,2.7vw,36px);line-height:1.28;font-weight:600;text-wrap:pretty}.kq figcaption{margin-top:18px;color:#D5DCF6}
+@media(min-width:900px){.kq .w{grid-template-columns:1.25fr 1fr;gap:52px;align-items:center}}
+.vid{position:relative;border-radius:20px;overflow:hidden;background:#000;aspect-ratio:16/9;box-shadow:0 30px 80px rgba(0,0,20,.5)}.vid video{display:block;width:100%;height:100%;object-fit:cover}
+.play{position:absolute;inset:0;border:0;background:linear-gradient(transparent 55%,rgba(0,0,20,.6));cursor:pointer;color:#fff}.play span{position:absolute;left:18px;bottom:16px;font-weight:700}.play .pl{transition:transform .2s}.play:hover .pl{transform:scale(1.07)}
+/* Чесно */
+.ho{display:grid;gap:34px}.ho h2{font:800 clamp(34px,3.6vw,50px)/1 var(--x);text-transform:uppercase}.ho h2+*{margin-top:14px}.ho p,.ho li{font-size:19px;line-height:1.5}.ho li{padding:12px 0;border-top:1px solid #C9D1EC}.ho p+h2{margin-top:32px}
+@media(min-width:900px){.ho{grid-template-columns:1fr 1fr;gap:72px}}
+.nx{text-align:center;margin-top:26px}.nx a{font-weight:600;padding:12px;display:inline-block}
+@media(max-width:560px){.ba{grid-template-columns:1fr 1fr;gap:4px 12px;padding:13px 0}.ba span{grid-column:1/-1}.ba.hd span{display:none}.demo{font-size:15px}}
+.win .rain{background:linear-gradient(rgba(16,2,5,.10),rgba(10,2,3,.36)),image-set(url(../img/rain-wine.webp) 1x,url(../img/rain-wine-2x.webp) 1.5x) center/cover #120406!important}
+@media(max-width:700px){.win .rain{background:linear-gradient(rgba(16,2,5,.5),rgba(10,2,3,.6)),url(../img/rain-wine-m.webp) center/cover #120406!important}}
+.win .fin.yes{background:linear-gradient(rgba(140,22,46,.62),rgba(40,6,13,.94)),url(../img/satin-wine.webp) center/cover;box-shadow:inset 0 0 0 2px #EDBD63,0 24px 70px rgba(190,30,60,.3)}

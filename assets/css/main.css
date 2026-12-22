@@ -30,7 +30,7 @@ button,input,select{font:inherit;color:inherit}
 .r{background:linear-gradient(100deg,#7C0E22,#E2405B 50%,#8A1027);-webkit-background-clip:text;background-clip:text;color:transparent}
 .lead{font-size:clamp(18px,1.7vw,21px);line-height:1.45;color:var(--soft);text-align:center;max-width:36em;margin:16px auto 0}
 .note{font-size:16px;color:var(--soft)}
-.pearl{background:#F6F8FE var(--pearl) center top/auto max(1500px,62vw);color:var(--ink);--fg:var(--ink);--soft:var(--sub)}
+.pearl{background:#F6F8FE center top/auto max(1500px,62vw);color:var(--ink);--fg:var(--ink);--soft:var(--sub)}
 .satin{background:var(--satin) center/cover}
 .fade::before{content:"";position:absolute;inset:0;background:linear-gradient(var(--from,#060A1F),transparent 22%,transparent 78%,var(--to,#060A1F));pointer-events:none}
 

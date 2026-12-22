@@ -37,7 +37,7 @@
   /* Власна статистика: без імен і без сторонніх сервісів. Натиснули «Ні» в запиті про аналітику: не збираємо */
   function flushEvents() {
     if (!C.backendV2 || !queue.length || !navigator.sendBeacon) return;
-    var l = queue.splice(0, 60); if (get("d_ok") === "n") return;
+    var l = queue.splice(0, 60); if (get("d_ok") === "n" || navigator.webdriver) return; // «Ні» або робот
     navigator.sendBeacon(C.endpoint, JSON.stringify({ type: "events", sid: sid, page: page, utm: utm, me: get("d_me") ? 1 : 0, list: l }));
   }
   W.addEventListener("pagehide", function () { track("leave", { s: Math.round((Date.now() - t00) / 1000), block: last }); flushEvents(); });
