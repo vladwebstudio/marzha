@@ -6,7 +6,7 @@ window.DC = {
   // Приймач заявок (Google Apps Script): рядок у таблиці + повідомлення в Telegram-бот
   endpoint: "https://script.google.com/macros/s/AKfycbwkIE9_B8VEwQ9vHVrvmvn1KaCWAZZPSEy57xEGejiTiN4Y0tMnAEtXx9bSYD4VfMQ/exec",
   // true лише після оновлення скрипта до версії 3: вільний час береться з бота розкладу, зайнятий час зникає сам
-  backendV2: false,
+  backendV2: true,
   bot: "oplacheno_leads_bot",
 
   // Лічильники. Порожньо = не завантажується. Працюють лише на воронці й сторінці «дякую», після згоди відвідувача.
@@ -26,6 +26,7 @@ window.DC = {
     free:   { name: "Система", full: 1100, hold: 1000, now: 950, pay: {} },
     hire:   { name: "Делегування", full: 1700, hold: 1600, now: 1500, pay: {} },
     // Продажі без втрат
+    self:   { name: "Самостійно", full: 790, hold: 740, now: 690, pay: {} },
     duo:    { name: "Разом",      full: 1100, hold: 1000, now: 950, pay: {} },
     done:   { name: "Під ключ",   full: 1700, hold: 1550, now: 1450, pay: {} },
     // Продажі на автопілоті
