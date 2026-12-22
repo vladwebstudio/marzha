@@ -6,7 +6,7 @@
   var C = window.DC, X = window.D, $ = X.$, $$ = X.$$, dlg = $("#zapys");
   if (!dlg) return;
   var body = $(".dlg-b", dlg), bar = $(".bar", dlg), back = $("[data-back]", dlg);
-  var A = X.json("d_form", sessionStorage) || {}, i = 0, open = null, taken = "", saved = X.json("d_saved", sessionStorage), from = "", dir = "", wait = false, lost = false;
+  var A = X.json("d_form", sessionStorage) || {}, i = 0, open = null, taken = "", saved = X.json("d_saved", sessionStorage), from = "", dir = "", wait = false, lost = false, fail = false;
   var Q = [
     { k: "sell", h: "Що ви продаєте?", s: "Три короткі питання, і оберете час консультації.", o: ["Курс або програму", "Консультації, наставництво", "Навчання в онлайн-школі", "Інші послуги"] },
     { k: "leads", h: "Скільки заявок приходить за місяць?", s: "Приблизно, з усіх джерел разом.", o: ["Поки жодної", "До 20", "20–50", "50–150", "Понад 150"] },
@@ -98,6 +98,10 @@
   function no() { var a = $("[data-no]", body); if (a) a.addEventListener("click", function () { X.track("slot_none"); }); }
   /* Крок 5. День */
   function day() {
+    if (C.backendV2 && !open && fail) {
+      el('<h2>Графік не завантажився</h2><p class="sub">Схоже, слабкий зв’язок. Ваші дані вже збережено.</p><div class="opts"><button class="btn" type="button" data-re>Спробувати ще раз</button></div>' + other("Не хочете чекати?"));
+      $("[data-re]", body).onclick = function () { fail = false; draw(); }; return no();
+    }
     if (C.backendV2 && !open) { el('<h2>Оберіть день</h2><p class="sub">Дивлюсь вільний час…</p><div class="days sk" aria-hidden="true">' + "<i></i>".repeat(9) + "</div>"); return load(); }
     var ds = days();
     if (!ds.length) { el('<h2>Вільних днів поки немає</h2><p class="sub">Ваші дані збережено. Напишіть мені, і знайдемо час.</p><div class="opts"><a class="btn" target="_blank" rel="noopener" data-no href="' + X.tg(text("")) + '">Написати в Telegram</a></div>'); return no(); }
@@ -129,9 +133,14 @@
   function fits() { return open.some(function (x) { return +new Date(x) === +new Date(A.slot); }); }
   function busy() { A.slot = ""; save(); taken = "Цей час щойно зайняли. Оберіть, будь ласка, інший."; i = Q.length + 1; X.track("slot_taken"); draw(); }
   /* Вільний час: починаємо вантажити, щойно відкрилося вікно, і тихо оновлюємо перед перевіркою */
+  function ask(n) {
+    var ctl = new AbortController(), tm = setTimeout(function () { ctl.abort(); }, 15000);
+    return fetch(C.endpoint + "?action=slots", { signal: ctl.signal }).then(function (r) { return r.json(); }).then(function (j) { clearTimeout(tm); if (!j || !j.slots) throw 0; return j.slots; })
+      .catch(function (e) { clearTimeout(tm); if (n) throw e; return new Promise(function (r) { setTimeout(r, 1500); }).then(function () { return ask(1); }); });
+  }
   function load() {
     if (!C.backendV2 || wait) return; wait = true;
-    fetch(C.endpoint + "?action=slots").then(function (r) { return r.json(); }).then(function (j) { open = j.slots || []; }).catch(function () { open = open || []; })
+    ask(0).then(function (l) { open = l; fail = false; }, function () { fail = !open; })
       .then(function () { wait = false; near_(); if (!dlg.open || !saved) return; if (i === Q.length + 1 && $(".sk", body)) draw(); else if (i === N - 1 && A.slot && !fits()) busy(); });
   }
   /* «Найближчий час» на першому екрані й унизу сторінки: лише якщо графік справді відповів */

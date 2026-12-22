@@ -142,6 +142,8 @@
   if ("IntersectionObserver" in W) {
     var ro = new IntersectionObserver(function (es) { es.forEach(function (e) { if (e.isIntersecting) { e.target.classList.add(e.target.classList.contains("fin") ? "go" : "in"); if (e.target.classList.contains("fin")) e.target.classList.add("in"); ro.unobserve(e.target); } }); }, { threshold: 0.12 });
     $$(".rv,.fin").forEach(function (e) { ro.observe(e); });
+    var bo = new IntersectionObserver(function (es) { es.forEach(function (e) { if (e.isIntersecting) { e.target.classList.add("nr"); bo.unobserve(e.target); } }); }, { rootMargin: "900px 0px" });
+    $$(".sec").forEach(function (e) { bo.observe(e); });
   } else D.documentElement.classList.remove("js");
   /* Заявка: повертає проміс, успіх лише коли сервер відповів ok */
   function send(d) {

@@ -1,7 +1,9 @@
 /* Діагностична карта: робочий екран для консультації */
 @font-face{font-family:"DX";src:url(../fonts/xc800.woff2) format("woff2");font-weight:800;font-display:swap}
 @font-face{font-family:"DS";src:url(../fonts/ss.woff2) format("woff2");font-weight:400 700;font-display:swap}
-:root{--navy:#0C1540;--blue:#1E40E0;--ink:#0A0F2B;--sub:#4B5478;--rule:#D5DAEC;--wine:#A8152F;--gold:linear-gradient(100deg,#C4852B,#F0C36A 26%,#FFF0C6 50%,#EFC068 74%,#C08029);--x:"DX","Arial Narrow",sans-serif;--s:"DS",system-ui,sans-serif}
+@font-face{font-family:"DX-fb";src:local("Arial Bold"),local("Arial-BoldMT"),local("Roboto Bold"),local("Roboto-Bold"),local("Helvetica Neue Bold"),local("Liberation Sans Bold");size-adjust:61%;font-weight:800}
+@font-face{font-family:"DS-fb";src:local("Arial"),local("ArialMT"),local("Roboto"),local("Helvetica Neue"),local("Liberation Sans");size-adjust:93%}
+:root{--navy:#0C1540;--blue:#1E40E0;--ink:#0A0F2B;--sub:#4B5478;--rule:#D5DAEC;--wine:#A8152F;--gold:linear-gradient(100deg,#C4852B,#F0C36A 26%,#FFF0C6 50%,#EFC068 74%,#C08029);--x:"DX","DX-fb","Arial Narrow",sans-serif;--s:"DS","DS-fb",system-ui,sans-serif}
 *{box-sizing:border-box}html{scroll-behavior:smooth;scroll-padding-top:76px;-webkit-text-size-adjust:100%}
 body{margin:0;background:#EEF1FA;color:var(--ink);font:400 18px/1.45 var(--s);-webkit-font-smoothing:antialiased}
 h1,h2,h3,p,ol,dl,dd,fieldset{margin:0;padding:0;border:0}button,input,textarea{font:inherit;color:inherit}button{cursor:pointer}
