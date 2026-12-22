@@ -7,7 +7,7 @@ window.DC = {
   endpoint: "https://script.google.com/macros/s/AKfycbwkIE9_B8VEwQ9vHVrvmvn1KaCWAZZPSEy57xEGejiTiN4Y0tMnAEtXx9bSYD4VfMQ/exec",
   // true лише після оновлення скрипта до версії 3: вільний час береться з бота розкладу, зайнятий час зникає сам
   backendV2: true,
-  bot: "oplacheno_leads_bot",
+  bot: "marzha_rozklad_bot", // нагадує клієнту про консультацію
 
   // Лічильники. Порожньо = не завантажується. Працюють лише на воронці й сторінці «дякую», після згоди відвідувача.
   metaPixelId: "",

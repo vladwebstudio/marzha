@@ -117,10 +117,25 @@
   function send(d) {
     d.sid = sid; d.utm = utm;
     var ctl = new AbortController(), tm = setTimeout(function () { ctl.abort(); }, 20000);
-    return fetch(C.endpoint, { method: "POST", headers: { "Content-Type": "text/plain;charset=utf-8" }, body: JSON.stringify(d), signal: ctl.signal })
+    return fetch(C.endpoint, { method: "POST", headers: { "Content-Type": "text/plain;charset=utf-8" }, body: JSON.stringify(d), signal: ctl.signal, keepalive: true })
       .then(function (r) { return r.json(); })
       .then(function (j) { clearTimeout(tm); if (!j || !j.ok) { var e = new Error("bad"); e.code = j && j.error; throw e; } return j; });
   }
+  /* Відправка у фоні: людина йде далі одразу, а заявка чекає в браузері, доки сервер не відповість ok.
+     Три спроби, потім ще раз при наступному відкритті сторінки. Сервер упізнає повтор за ID */
+  var KEY = "d_out", DAY = 864e5;
+  function box() { return (json(KEY) || []).filter(function (x) { return Date.now() - x.t < DAY; }); }
+  function put(l) { if (l.length) set(KEY, JSON.stringify(l)); else try { localStorage.removeItem(KEY); } catch (e) {} }
+  function drop(d) { put(box().filter(function (x) { return x.d.id !== d.id || x.d.type !== d.type; })); }
+  function push(d) { drop(d); put(box().concat({ t: Date.now(), d: d })); return go(d, 0); }
+  function go(d, n) {
+    return send(d).then(function (j) { drop(d); return j; }, function (e) {
+      if (e.code === "taken" || e.code === "slot" || e.code === "missing" || e.code === "size") { drop(d); throw e; }
+      if (n >= 2) throw e;
+      return new Promise(function (r) { setTimeout(r, n ? 5000 : 1500); }).then(function () { return go(d, n + 1); });
+    });
+  }
+  function flush() { box().forEach(function (x) { if (x.d.type !== "slot") go(x.d, 0).catch(function () {}); }); }
   function utmLine() { return Object.keys(utm).filter(function (k) { return k.indexOf("utm_") === 0; }).map(function (k) { return utm[k]; }).join(" / ") || (utm.fbclid ? "fb/ig" : "без мітки"); }
   function tg(text) { return "https://t.me/" + C.telegram + (text ? "?text=" + encodeURIComponent(text) : ""); }
   function okContact(v) {
@@ -140,6 +155,7 @@
     e.textContent = parts.join(", ");
   });
 
-  W.D = { $: $, $$: $$, get: get, set: set, json: json, uid: uid, root: root, page: page, track: track, once: once, money: money, send: send, utmLine: utmLine, tg: tg, okContact: okContact, openDlg: openDlg, utm: utm };
+  W.D = { $: $, $$: $$, get: get, set: set, json: json, uid: uid, root: root, page: page, track: track, once: once, money: money, push: push, utmLine: utmLine, tg: tg, okContact: okContact, openDlg: openDlg, utm: utm };
   track("page", { page: page });
+  flush();
 })();

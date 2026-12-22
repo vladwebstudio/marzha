@@ -40,11 +40,11 @@ h2{font-size:19px;margin:22px 0 4px}p{color:#C9D2F7}.pt{color:#AEB9EA;font-size:
   function api(d) {
     d.type = "sched"; d.init = tg.initData;
     var c = new AbortController(), t = setTimeout(function () { c.abort(); }, 25000);
-    return fetch(DC.endpoint, { method: "POST", body: JSON.stringify(d), headers: { "Content-Type": "text/plain;charset=utf-8" }, signal: c.signal }).then(function (r) { return r.json(); }).finally(function () { clearTimeout(t); });
+    return fetch(DC.endpoint, { method: "POST", body: JSON.stringify(d), headers: { "Content-Type": "text/plain;charset=utf-8" }, signal: c.signal, keepalive: true }).then(function (r) { return r.json(); }).finally(function () { clearTimeout(t); });
   }
   function take(r) {
     days = r.days; grid = r.grid; S = r.sched || {}; own = r.own; B = {};
-    (r.booked || []).forEach(function (b) { (B[b.d] = B[b.d] || {})[b.t] = b; }); saved = norm(); if (!ym) ym = days[0].slice(0, 7);
+    (r.booked || []).forEach(function (b) { (B[b.d] = B[b.d] || {})[b.t] = b; }); saved = norm(); if (!ym || days.join().indexOf(ym) < 0) ym = days[0].slice(0, 7);
   }
   function drawCal() {
     var y = +ym.slice(0, 4), m = +ym.slice(5), n = new Date(Date.UTC(y, m, 0)).getUTCDate(), c = $("#cal"); c.textContent = "";
@@ -80,11 +80,19 @@ h2{font-size:19px;margin:22px 0 4px}p{color:#C9D2F7}.pt{color:#AEB9EA;font-size:
   $("#wk").onclick = function () { days.forEach(function (k) { if (k.slice(0, 7) === ym && wd(k) % 6 && P.indexOf(k) < 0) P.push(k); }); P.sort(); draw(); };
   $("#sv").onclick = function () {
     busy = true; drawSave();
-    api({ act: "set", sched: S }).then(function (r) { if (!r.ok) throw r; own = true; busy = false; take(r); draw(); try { tg.HapticFeedback.notificationOccurred("success"); } catch (e) {} })
+    api({ act: "set", sched: S }).then(function (r) { if (!r.ok) throw r; own = true; busy = false; mem(r); take(r); draw(); try { tg.HapticFeedback.notificationOccurred("success"); } catch (e) {} })
       .catch(function (e) { busy = false; draw(); var s = err(e); tg.showAlert ? tg.showAlert(s) : alert(s); });
   };
   if (!tg || !tg.initData) return say("Это рабочее окно бота. Открой его в Telegram: @marzha_rozklad_bot, кнопка «Открыть график».");
   tg.ready(); tg.expand(); try { tg.setHeaderColor("#0C1540"); tg.setBackgroundColor("#0C1540"); } catch (e) {}
-  api({ act: "get" }).then(function (r) { if (!r.ok) throw r; take(r); $("#msg").hidden = true; $("#app").hidden = false; draw(); }).catch(function (e) { say(err(e)); });
+  /* График открывается сразу из памяти телефона, свежие данные подтягиваются следом */
+  function mem(r) { try { r ? localStorage.setItem("g_state", JSON.stringify(r)) : r = JSON.parse(localStorage.getItem("g_state")); } catch (e) {} return r; }
+  function open_() { $("#msg").hidden = true; $("#app").hidden = false; draw(); }
+  var M = mem(), t0 = new Intl.DateTimeFormat("sv-SE", { timeZone: "Europe/Kyiv" }).format(new Date());
+  if (M && M.days && (M.days = M.days.filter(function (k) { return k >= t0; })).length) { take(M); open_(); }
+  api({ act: "get" }).then(function (r) {
+    if (!r.ok) throw r; mem(r);
+    var mine = days.length && norm() !== saved ? S : null; take(r); if (mine) S = mine; open_(); // начал отмечать раньше ответа: правки остаются
+  }).catch(function (e) { if (!days.length || (e && e.error === "auth")) say(err(e)); });
 })();
 </script></body></html>

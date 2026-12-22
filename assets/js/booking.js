@@ -1,11 +1,12 @@
-/* Запис: три питання → контакт (заявка вже збережена) → день → час → перевірка → «Надіслати запис».
+/* Запис: три питання → контакт (заявка йде у фоні) → день → час → перевірка → «Надіслати запис».
+   Людина ніде не чекає: вільний час підвантажується, поки вона відповідає, а запис закріплюється вже на сторінці «дякую».
    Сам сайт нікуди не перекидає: кожен крок робить людина. */
 (function () {
   "use strict";
   var C = window.DC, X = window.D, $ = X.$, $$ = X.$$, dlg = $("#zapys");
   if (!dlg) return;
   var body = $(".dlg-b", dlg), bar = $(".bar", dlg), back = $("[data-back]", dlg);
-  var A = X.json("d_form", sessionStorage) || {}, i = 0, open = null, taken = "", sending = false, saved = null, from = "", dir = "";
+  var A = X.json("d_form", sessionStorage) || {}, i = 0, open = null, taken = "", saved = X.json("d_saved", sessionStorage), from = "", dir = "", wait = false, lost = false;
   var Q = [
     { k: "sell", h: "Що ви продаєте?", o: ["Курс або програму", "Консультації, наставництво", "Навчання в онлайн-школі", "Інші послуги"] },
     { k: "leads", h: "Скільки заявок приходить за місяць?", s: "Приблизно, з усіх джерел разом.", o: ["Поки жодної", "До 20", "20–50", "50–150", "Понад 150"] },
@@ -49,6 +50,7 @@
       el("<h2>" + q.h + "</h2>" + (q.s ? '<p class="sub">' + q.s + "</p>" : "") + '<div class="opts">' + q.o.map(function (o) { return '<button class="opt" type="button" aria-pressed="' + (A[q.k] === o) + '">' + o + "</button>"; }).join("") + "</div>");
       $$(".opt", body).forEach(function (b) { b.onclick = function () { A[q.k] = b.textContent; save(); if (A.leads === "Поки жодної" && q.k === "leads") return stop(); i++; draw(); }; });
     } else if (i === Q.length) contact(); else if (i === Q.length + 1) day(); else if (i === Q.length + 2) time(); else review();
+    warn();
   }
   function stop() {
     X.track("form_not_fit", { reason: "no_leads" });
@@ -64,33 +66,38 @@
     f.addEventListener("input", function () { A.name = f.elements.name.value; A.contact = f.elements.contact.value; save(); er.hidden = true; $$("[aria-invalid]", f).forEach(function (x) { x.removeAttribute("aria-invalid"); }); });
     function bad(m, x) { er.textContent = m; er.hidden = false; x.setAttribute("aria-invalid", "true"); x.focus(); X.track("form_error", { m: m }); }
     f.addEventListener("submit", function (e) {
-      e.preventDefault(); if (sending || f.elements.site.value) return;
+      e.preventDefault(); if (f.elements.site.value) return;
       if (!/[a-zа-яіїєґё]{2}/i.test(f.elements.name.value)) return bad("Напишіть ім’я", f.elements.name);
       if (!X.okContact(f.elements.contact.value)) return bad("Потрібен нік у Telegram (@nickname) або номер телефону", f.elements.contact);
       if (!f.elements.ok.checked) return bad("Поставте позначку згоди, без неї я не можу зберегти ваш контакт", f.elements.ok);
-      sending = true; bt.disabled = true; bt.textContent = "Зберігаю…";
       var id = X.uid(), c = X.json("d_calc", sessionStorage), seg = segment();
       var note = ["ЧАС ЩЕ НЕ ОБРАНО", "Відповідає: " + A.team, "Сегмент " + seg + ", показати: " + hint(), c ? "Калькулятор: " + c.leads + " заявок, чек " + c.check + " €, оплат " + c.paid : "", "Реклама: " + X.utmLine(), C.ab.on ? "Варіант " + X.get("d_ab") : ""].filter(Boolean).join("\n");
-      X.send({ type: "lead", id: id, name: A.name.trim(), contact: A.contact.trim(), link: "", leads: A.leads, check: A.sell, note: note, page: "Маржа: консультація", team: A.team, segment: seg, calc: c })
-        .then(function () {
-          sending = false; saved = { id: id, seg: seg, q: seg !== "C" };
-          keep("", "");
-          X.track("Lead", { segment: seg }, id); if (seg !== "C") X.track("QualifiedLead", { segment: seg }, id + "q");
-          i++; draw();
-        })
-        .catch(function () {
-          sending = false; bt.disabled = false; bt.textContent = "Спробувати ще раз";
-          er.innerHTML = 'Заявка не надіслалася. Спробуйте ще раз або <a target="_blank" rel="noopener" href="' + X.tg(text("")) + '">надішліть її в Telegram</a>, відповіді вже вписані.'; er.hidden = false; X.track("form_fail");
-        });
+      saved = { id: id, seg: seg, lead: { name: A.name.trim(), contact: A.contact.trim(), link: "", leads: A.leads, check: A.sell, team: A.team, segment: seg, calc: c }, note: note };
+      X.set("d_saved", JSON.stringify(saved), sessionStorage); keep("", "");
+      X.track("Lead", { segment: seg }, id); if (seg !== "C") X.track("QualifiedLead", { segment: seg }, id + "q");
+      lead(); i++; draw();
     });
   }
-  function keep(slot, lab) { X.set("d_last", JSON.stringify({ id: saved.id, slot: slot, label: lab, name: A.name.trim(), seg: saved.seg }), sessionStorage); }
+  /* Заявка йде у фоні. Якщо після трьох спроб не пройшла, чесно кажемо про це на поточному кроці */
+  function lead() {
+    lost = false; warn();
+    X.push(Object.assign({ type: "lead", id: saved.id, note: saved.note, page: "Маржа: консультація" }, saved.lead))
+      .catch(function () { lost = true; X.track("form_fail"); warn(); });
+  }
+  function warn() {
+    var o = $(".lost", dlg); if (o) o.remove();
+    if (!lost || !dlg.open || i <= Q.length) return;
+    var p = document.createElement("p"); p.className = "err lost"; p.setAttribute("role", "alert");
+    p.innerHTML = 'Заявка не надіслалася: немає зв’язку. <button class="link" type="button">Спробувати ще раз</button> або <a target="_blank" rel="noopener" href="' + X.tg(text(A.slot || "")) + '">надішліть її в Telegram</a>, відповіді вже вписані.';
+    $("button", p).onclick = lead; body.appendChild(p);
+  }
+  function keep(slot, lab, send) { X.set("d_last", JSON.stringify({ id: saved.id, slot: slot, label: lab, name: A.name.trim(), seg: saved.seg, send: send || null }), sessionStorage); }
   function picked() { return days().filter(function (d) { return d.key === A.day; })[0]; }
   function other(t) { return '<p class="pick">' + t + ' <a target="_blank" rel="noopener" data-no href="' + X.tg(text("")) + '"><b>Напишіть мені в Telegram</b></a>, підберемо разом.</p>'; }
   function no() { var a = $("[data-no]", body); if (a) a.addEventListener("click", function () { X.track("slot_none"); }); }
   /* Крок 5. День */
   function day() {
-    if (C.backendV2 && !open) { el('<h2>Оберіть день</h2><p class="sub">Дивлюсь вільний час…</p>'); return load(); }
+    if (C.backendV2 && !open) { el('<h2>Оберіть день</h2><p class="sub">Дивлюсь вільний час…</p><div class="days sk" aria-hidden="true">' + "<i></i>".repeat(9) + "</div>"); return load(); }
     var ds = days();
     if (!ds.length) { el('<h2>Вільних днів поки немає</h2><p class="sub">Ваші дані збережено. Напишіть мені, і знайдемо час.</p><div class="opts"><a class="btn" target="_blank" rel="noopener" data-no href="' + X.tg(text("")) + '">Написати в Telegram</a></div>'); return no(); }
     el('<h2>Оберіть день</h2><p class="sub">' + (taken || "Коли вам зручно поговорити 40 хвилин?") + '</p><div class="days">' + ds.map(function (d) { return '<button class="day" type="button" data-d="' + d.key + '" aria-pressed="' + (d.key === A.day) + '">' + d.w + "<small>" + d.n + "</small></button>"; }).join("") + "</div>" + other("Жоден день не підходить?"));
@@ -102,7 +109,7 @@
     var d = picked(); if (!d) { i--; return draw(); }
     el('<h2>Оберіть час за Києвом</h2><p class="sub"><b>' + d.w + ", " + d.n + '</b></p><div class="slots">' + d.s.map(function (x) { var iso = x.toISOString(); return '<button class="slot" type="button" data-s="' + iso + '" aria-pressed="' + (iso === A.slot) + '">' + hm(x) + "</button>"; }).join("") + '</div><button class="link" type="button" data-prev>Обрати інший день</button>' + other("Жодна година не підходить?"));
     no(); $("[data-prev]", body).onclick = prev;
-    $$(".slot", body).forEach(function (b) { b.onclick = function () { A.slot = b.dataset.s; save(); i++; draw(); }; });
+    $$(".slot", body).forEach(function (b) { b.onclick = function () { A.slot = b.dataset.s; save(); i++; draw(); load(); }; });
   }
   /* Крок 7. Перевірка. Запис надсилає лише ця кнопка */
   function esc(t) { var x = document.createElement("i"); x.textContent = t; return x.innerHTML; }
@@ -112,26 +119,26 @@
     el('<h2>Перевірте запис</h2><dl class="rev"><div><dt>День і час</dt><dd>' + lab + " за Києвом" + "</dd></div><div><dt>Ім’я</dt><dd data-clarity-mask=\"true\">" + esc(A.name.trim()) + "</dd></div><div><dt>Контакт</dt><dd data-clarity-mask=\"true\">" + esc(A.contact.trim()) + '</dd></div></dl><p class="err" role="alert" hidden></p><button class="btn full" type="button" data-send>Надіслати запис</button><button class="link" type="button" data-prev>Змінити день або час</button>');
     $("[data-prev]", body).onclick = function () { i = Q.length + 1; dir = "back"; draw(); };
     $("[data-send]", body).onclick = function () {
-      if (sending) return; sending = true; var b = this, iso = A.slot; b.disabled = true; b.textContent = "Надсилаю…";
-      X.send({ type: "slot", id: saved.id, name: A.name.trim(), contact: A.contact.trim(), link: "", leads: A.leads, check: A.sell, note: "ОБРАНО ЧАС: " + lab + " (Київ)\nСегмент " + saved.seg, page: "Маржа: час консультації", slot: iso, slotLabel: lab })
-        .then(function () { keep(iso, lab); X.track("Schedule", { segment: saved.seg }, saved.id + "s"); X.set("d_form", "", sessionStorage); location.href = X.root + "dyakuyu/"; })
-        .catch(function (e) {
-          sending = false;
-          if (e && e.code === "taken") { open = null; A.slot = ""; save(); taken = "Цей час щойно зайняли. Оберіть, будь ласка, інший."; i = Q.length + 1; X.track("slot_taken"); return draw(); }
-          b.disabled = false; b.textContent = "Надіслати ще раз";
-          var er = $(".err", body); er.innerHTML = 'Запис не надіслався. Спробуйте ще раз або <a target="_blank" rel="noopener" href="' + X.tg(text(iso)) + '">надішліть його в Telegram</a>.'; er.hidden = false;
-        });
+      if (C.backendV2 && open && !fits()) return busy();
+      /* Дані вже перевірені, тому показуємо «дякую» одразу. Закріплює час сторінка dyakuyu/ і сама скаже, якщо його встигли зайняти */
+      keep(A.slot, lab, Object.assign({}, saved.lead, { type: "slot", id: saved.id, note: "ОБРАНО ЧАС: " + lab + " (Київ)\n" + saved.note.replace(/^ЧАС ЩЕ НЕ ОБРАНО\n/, ""), page: "Маржа: час консультації", slot: A.slot, slotLabel: lab }));
+      location.href = X.root + "dyakuyu/";
     };
   }
+  function fits() { return open.some(function (x) { return +new Date(x) === +new Date(A.slot); }); }
+  function busy() { A.slot = ""; save(); taken = "Цей час щойно зайняли. Оберіть, будь ласка, інший."; i = Q.length + 1; X.track("slot_taken"); draw(); }
+  /* Вільний час: починаємо вантажити, щойно відкрилося вікно, і тихо оновлюємо перед перевіркою */
   function load() {
-    fetch(C.endpoint + "?action=slots").then(function (r) { return r.json(); }).then(function (j) { open = j.slots || []; }).catch(function () { open = []; })
-      .then(function () { if (dlg.open && saved && i === Q.length + 1) day(); });
+    if (!C.backendV2 || wait) return; wait = true;
+    fetch(C.endpoint + "?action=slots").then(function (r) { return r.json(); }).then(function (j) { open = j.slots || []; }).catch(function () { open = open || []; })
+      .then(function () { wait = false; if (!dlg.open || !saved) return; if (i === Q.length + 1 && $(".sk", body)) draw(); else if (i === N - 1 && A.slot && !fits()) busy(); });
   }
   function prev() { if (i) { i--; dir = "back"; draw(); } }
   back.onclick = prev;
   $("[data-close]", dlg).onclick = function () { dlg.close(); };
   dlg.addEventListener("close", function () { X.track("form_close", { step: i + 1 }); });
-  function show(place) { from = place; if (!saved) { i = 0; while (i < Q.length && A[Q[i].k] && A[Q[i].k] !== "Поки жодної") i++; } X.openDlg(dlg); draw(); X.track("form_open", { place: from }); }
+  function show(place) { from = place; load(); near(); if (saved) i = Math.max(i, Q.length + 1); else { i = 0; while (i < Q.length && A[Q[i].k] && A[Q[i].k] !== "Поки жодної") i++; } X.openDlg(dlg); draw(); X.track("form_open", { place: from }); }
+  function near() { if ($("link[rel=prefetch]")) return; ["dyakuyu/", "assets/js/thanks.js"].forEach(function (u) { var l = document.createElement("link"); l.rel = "prefetch"; l.href = X.root + u; document.head.appendChild(l); }); }
   $$("[data-book]").forEach(function (b) { b.addEventListener("click", function (e) { e.preventDefault(); show(b.dataset.cta || ""); }); });
-  if (location.hash === "#zapys") show("link");
+  if (location.hash === "#zapys") { taken = X.get("d_taken", sessionStorage) || ""; X.set("d_taken", "", sessionStorage); show("link"); }
 })();

@@ -36,7 +36,7 @@
 .bl .you{background:#E9ECF6;border-radius:12px;padding:13px 16px;font-size:16px;line-height:1.38}
 .dark .bl .you{background:#ECE8E2}
 .bl .rs{position:relative;margin-top:10px;border-radius:14px;background:url(../img/satin-gold.webp) 40% 30%/1500px;color:#1A1002;padding:46px 18px 20px;overflow:hidden;min-height:136px;font-weight:600;line-height:1.35}
-.bl .rs::before{content:"маржа  ·  маржа  ·  маржа  ·  маржа  ·  маржа";position:absolute;left:10px;top:5px;font:800 26px/1 var(--x);text-transform:uppercase;white-space:pre;color:rgba(255,255,255,.42)}
+.bl .rs::before{content:"маржа  ·  маржа  ·  маржа";position:absolute;left:0;right:0;text-align:center;top:7px;font:800 25px/1 var(--x);text-transform:uppercase;white-space:pre;color:rgba(255,255,255,.42)}
 .bl .rs em{display:inline-block;font-style:normal;font-weight:700;font-size:15px;color:#FFE9B8;background:var(--navy);border-radius:20px;padding:4px 16px;margin-bottom:9px}
 .dark .bl .rs em{background:#5E0A1B}
 
@@ -123,7 +123,7 @@
 .light .rich .tpl ul:nth-child(2) li{background:linear-gradient(#fff,#E4EAFF);color:#0A0F2B;box-shadow:none}
 .rich .tpl ul:nth-child(2) li::before{background-color:#EDBD63}
 .rich .lead{color:var(--soft)}
-.dark .rich.rain{background:linear-gradient(rgba(16,2,5,.10),rgba(10,2,3,.36)),url(../img/rain-wine.webp) center/cover #120406!important}
+.dark .rich.rain{background:linear-gradient(rgba(16,2,5,.10),rgba(10,2,3,.36)),image-set(url(../img/rain-wine.webp) 1x,url(../img/rain-wine-2x.webp) 1.5x) center/cover #120406!important}
 @media(max-width:700px){.dark .rich.rain{background:linear-gradient(rgba(16,2,5,.5),rgba(10,2,3,.6)),url(../img/rain-wine-m.webp) center/cover #120406!important}}
 .dark .sec.rain::before{background:radial-gradient(60% 60% at 50% 30%,rgba(12,2,4,.75),transparent)}
 .dark .foot{background:#060404;color:#A89A8C}
@@ -216,7 +216,7 @@
 .dark.solo .get .o{background:radial-gradient(circle at 40% 28%,#24409E,#0A1243 78%);box-shadow:inset 0 0 0 2px #D9A650,0 18px 50px rgba(40,80,255,.32)}
 .dark.solo .get .o::after{background-color:#1836C8;box-shadow:0 0 0 3px #F0C36A}
 .dark.solo .rich{--rb:url(../img/satin-sapphire.webp);--soft:#DDE4FF;background:linear-gradient(rgba(5,9,44,.28),rgba(5,9,44,.55)),var(--rb) center/cover}
-.dark.solo .rich.rain{background:linear-gradient(rgba(3,6,26,.12),rgba(3,6,26,.34)),url(../img/rain-blue.webp) center/cover #040817!important}
+.dark.solo .rich.rain{background:linear-gradient(rgba(3,6,26,.12),rgba(3,6,26,.34)),image-set(url(../img/rain-blue.webp) 1x,url(../img/rain-blue-2x.webp) 1.5x) center/cover #040817!important}
 @media(max-width:700px){.dark.solo .rich.rain{background:linear-gradient(rgba(3,6,26,.52),rgba(3,6,26,.6)),url(../img/rain-blue-m.webp) center/cover #040817!important}}
 .dark.solo .sec.rain::before{background:radial-gradient(60% 60% at 50% 30%,rgba(3,5,24,.75),transparent)}
 @media(min-width:701px){.dark.solo #specina::before{background:radial-gradient(56% 420px at 50% 130px,rgba(3,5,24,.86) 40%,transparent)}}
@@ -242,3 +242,5 @@
 .solo .plate h3{font-size:clamp(34px,3.5vw,46px);white-space:nowrap;line-height:1.12}
 .dark.solo .t3{--bgc:#0A1036}
 @media(max-width:759px){.solo .plate h3{font-size:42px}.kick{font-size:16px;letter-spacing:.1em}}
+
+@media(max-width:759px){.dark .sec.rich.rain::after{background:linear-gradient(transparent,#0A0809 90%)}.dark.solo .sec.rich.rain::after{background:linear-gradient(transparent,#03061A 85%)}}

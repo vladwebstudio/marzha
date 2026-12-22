@@ -1,7 +1,7 @@
 /* Пакети: перемикач на телефоні та запит на рахунок */
 (function () {
   "use strict";
-  var C = window.DC, X = window.D, $ = X.$, $$ = X.$$, dlg = $("#rahunok"), body = $(".dlg-b", dlg), sending = false;
+  var C = window.DC, X = window.D, $ = X.$, $$ = X.$$, dlg = $("#rahunok"), body = $(".dlg-b", dlg);
   $$("[data-sw]").forEach(function (b) {
     b.onclick = function () {
       $$("[data-sw]").forEach(function (x) { x.setAttribute("aria-pressed", String(x === b)); });
@@ -18,20 +18,18 @@
     f.addEventListener("input", function () { er.hidden = true; $$("[aria-invalid]", f).forEach(function (x) { x.removeAttribute("aria-invalid"); }); });
     function bad(t, x) { er.textContent = t; er.hidden = false; x.setAttribute("aria-invalid", "true"); x.focus(); }
     f.addEventListener("submit", function (e) {
-      e.preventDefault(); if (sending || E.site.value) return;
+      e.preventDefault(); if (E.site.value) return;
       if (E.name.value.trim().length < 2) return bad("Напишіть ім’я", E.name);
       if (!X.okContact(E.contact.value)) return bad("Потрібен нік у Telegram (@nickname) або номер телефону", E.contact);
       if (!E.ok.checked) return bad("Поставте позначку, щоб прийняти умови", E.ok);
-      sending = true; bt.disabled = true; bt.textContent = "Надсилаю…";
       var id = X.uid(), txt = "Добрий день! Прошу рахунок: пакет «" + p.name + "», " + sum + " €, " + MODE[m] + ". " + E.name.value.trim();
-      X.send({ type: "order", id: id, name: E.name.value.trim(), contact: E.contact.value.trim(), link: "", leads: "", check: p.name + ", " + sum + " €", note: "ЗАПИТ НА РАХУНОК: " + p.name + "\nСума " + sum + " €, " + MODE[m] + "\nЗараз: " + first + " €" + (link ? "\nПерейшов до WayForPay" : ""), page: "Маржа: " + X.page, plan: k, mode: m })
-        .then(function () {
-          sending = false; X.track("InvoiceRequest", { plan: k, mode: m }, id);
-          if (link) { location.href = link; return; }
-          body.innerHTML = '<div class="step"><h2>Запит отримано</h2><ol class="ol"><li>Надішлю договір у Telegram</li><li>Після вашої згоди виставлю рахунок на ' + X.money(first) + '</li><li>У день оплати отримаєте анкету для старту</li></ol><div class="opts"><a class="btn" target="_blank" rel="noopener" href="' + X.tg(txt) + '">Написати Владиславу</a><button class="btn line" type="button">Закрити</button></div></div>';
-          $("button", body).onclick = function () { dlg.close(); }; var h = $("h2", body); h.tabIndex = -1; h.focus();
-        })
-        .catch(function () { sending = false; bt.disabled = false; bt.textContent = "Спробувати ще раз"; er.innerHTML = 'Запит не надіслався. Спробуйте ще раз або <a target="_blank" rel="noopener" href="' + X.tg(txt) + '">напишіть у Telegram</a>.'; er.hidden = false; });
+      var go = X.push({ type: "order", id: id, name: E.name.value.trim(), contact: E.contact.value.trim(), link: "", leads: "", check: p.name + ", " + sum + " €", note: "ЗАПИТ НА РАХУНОК: " + p.name + "\nСума " + sum + " €, " + MODE[m] + "\nЗараз: " + first + " €" + (link ? "\nПерейшов до WayForPay" : ""), page: "Маржа: " + X.page, plan: k, mode: m });
+      X.track("InvoiceRequest", { plan: k, mode: m }, id);
+      if (link) { location.href = link; return; }
+      /* Екран одразу, запит іде у фоні. Не пройшов після трьох спроб: чесно кажемо й даємо Telegram */
+      body.innerHTML = '<div class="step"><h2>Запит отримано</h2><ol class="ol"><li>Надішлю договір у Telegram</li><li>Після вашої згоди виставлю рахунок на ' + X.money(first) + '</li><li>У день оплати отримаєте анкету для старту</li></ol><div class="opts"><a class="btn" target="_blank" rel="noopener" href="' + X.tg(txt) + '">Написати Владиславу</a><button class="btn line" type="button">Закрити</button></div></div>';
+      var h = $("h2", body); $("button", body).onclick = function () { dlg.close(); }; h.tabIndex = -1; h.focus();
+      go.catch(function () { if (!dlg.open) X.openDlg(dlg); body.innerHTML = '<div class="step"><h2>Запит не надіслався</h2><p class="sub">Немає зв’язку. Надішліть його в Telegram, текст уже готовий.</p><div class="opts"><a class="btn" target="_blank" rel="noopener" href="' + X.tg(txt) + '">Надіслати в Telegram</a></div></div>'; });
     });
   }
   $("[data-close]", dlg).onclick = function () { dlg.close(); };

@@ -47,3 +47,4 @@ dl{display:grid;gap:8px;margin-bottom:16px}dl div{display:flex;justify-content:s
 @media(prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto!important}}
 @media(min-width:901px){.fn{gap:8px}.fn .bar{padding:20px 18px}.fn .bar b{font-size:46px}}
 @media(max-width:480px){.top nav{gap:0;justify-content:space-between}.top nav a{padding:8px 7px;font-size:15px}.ta textarea{height:72px}}
+@media(max-width:350px){.top nav a{padding:8px 3px;font-size:14px;letter-spacing:-.01em}}
