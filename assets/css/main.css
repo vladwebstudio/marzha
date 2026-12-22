@@ -323,3 +323,4 @@ dialog::backdrop{background:rgba(3,6,28,.78)}
 /* Найближчий вільний час: справжній, з графіка. Місце під рядок зарезервоване, щоб нічого не стрибало */
 .near{display:block;min-height:1.4em;line-height:1.4;font-weight:600;color:#F6D28A}.hero .near{font-size:16px}.frame .near{margin-top:14px;font-size:17px;text-align:center}
 .mid{text-align:center;margin-top:34px}
+@media(max-width:375px){.hero .note,.hero .near{font-size:15px}}
