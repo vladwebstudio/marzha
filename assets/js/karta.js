@@ -48,7 +48,7 @@
     $("#later").textContent = f.length > 3 ? "Потім: " + f.slice(3).map(function (k) { return FIX[k][0].charAt(0).toLowerCase() + FIX[k][0].slice(1); }).join(", ") + "." : "";
     var dl = $("#dl"); dl.textContent = "";
     [["Написали й не оплатили", ok ? ppl(non) : "–"], ["Виручка зараз", ok && C ? mon(now) : "–"], ["Якщо дійде " + bk + "%", s ? "+" + mon(s) + " на місяць" : "–"], ["Перший крок", f.length ? FIX[f[0]][0] : "–"]].forEach(function (x) { var d = document.createElement("div"), t = document.createElement("dt"), v = document.createElement("dd"); t.textContent = x[0]; v.textContent = x[1]; d.appendChild(t); d.appendChild(v); dl.appendChild(d); });
-    $("#prog").href = D.team === "4" ? "../premium/" : "../start/"; $$(".sy").forEach(function (x) { x.textContent = SY[D.cur]; }); $$("[data-c]").forEach(function (x) { x.classList.toggle("on", x.dataset.c === D.cur); x.setAttribute("aria-pressed", x.dataset.c === D.cur); });
+    $("#prog").href = D.team === "4" ? "../premium/" : D.team === "2" ? "../start/" : "../solo/"; $$(".sy").forEach(function (x) { x.textContent = SY[D.cur]; }); $$("[data-c]").forEach(function (x) { x.classList.toggle("on", x.dataset.c === D.cur); x.setAttribute("aria-pressed", x.dataset.c === D.cur); });
     return { L: L, P: P, C: C, non: non, s: s, ok: ok, f: f, now: now };
   }
   function fill() {

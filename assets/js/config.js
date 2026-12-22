@@ -21,9 +21,14 @@ window.DC = {
   // pay: посилання WayForPay для кожного варіанта. Порожньо = кнопка надсилає запит на рахунок.
   deposit: 200,
   plans: {
-    self:   { name: "Самостійно", full: 790, hold: 740, now: 690,  pay: {} },
+    // Продажі соло
+    solo:   { name: "Порядок",    full: 790, hold: 740, now: 690,  pay: {} },
+    free:   { name: "Система", full: 1100, hold: 1000, now: 950, pay: {} },
+    hire:   { name: "Делегування", full: 1700, hold: 1600, now: 1500, pay: {} },
+    // Продажі без втрат
     duo:    { name: "Разом",      full: 1100, hold: 1000, now: 950, pay: {} },
     done:   { name: "Під ключ",   full: 1700, hold: 1550, now: 1450, pay: {} },
+    // Продажі на автопілоті
     team:   { name: "Контроль",   full: 2200, hold: 2000, now: 1900, pay: {} },
     auto:   { name: "Автопілот",  full: 2900, hold: 2650, now: 2500, pay: {} },
     scale:  { name: "Масштаб",    full: 4200, hold: 3850, now: 3600, pay: {} }

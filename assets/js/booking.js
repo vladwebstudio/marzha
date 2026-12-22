@@ -37,7 +37,7 @@
   function hm(d) { var p = parts(d); return String(p.hour).padStart(2, "0") + ":" + String(p.minute).padStart(2, "0"); }
   function label(iso) { var p = parts(new Date(iso)), u = new Date(Date.UTC(p.year, p.month - 1, p.day)); return DAY[u.getUTCDay()] + ", " + p.day + " " + MON[p.month - 1] + ", " + String(p.hour).padStart(2, "0") + ":" + String(p.minute).padStart(2, "0"); }
   function segment() { return /^(4|Понад 10)/.test(A.team || "") ? "A" : /^(До 20|Поки)/.test(A.leads || "") ? "C" : "B"; }
-  function hint() { return { "Я сам або сама": "програма «Без втрат», Самостійно або Разом", "1–3 менеджери": "програма «Без втрат», Разом або Під ключ", "4–10 менеджерів": "«Автопілот», Контроль", "Понад 10 менеджерів": "«Автопілот», Масштаб" }[A.team] || ""; }
+  function hint() { return { "Я сам або сама": "«Продажі соло», Порядок або Система", "1–3 менеджери": "«Продажі без втрат», Разом або Під ключ", "4–10 менеджерів": "«Продажі на автопілоті», Контроль", "Понад 10 менеджерів": "«Продажі на автопілоті», Масштаб" }[A.team] || ""; }
   function save() { X.set("d_form", JSON.stringify(A), sessionStorage); }
   function el(h) { body.innerHTML = '<div class="step ' + dir + '">' + h + '</div>'; dir = ""; dlg.scrollTop = 0; var t = $("h2", body); if (t) { t.tabIndex = -1; t.focus({ preventScroll: true }); } }
 
