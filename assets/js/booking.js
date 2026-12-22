@@ -8,7 +8,7 @@
   var body = $(".dlg-b", dlg), bar = $(".bar", dlg), back = $("[data-back]", dlg);
   var A = X.json("d_form", sessionStorage) || {}, i = 0, open = null, taken = "", saved = X.json("d_saved", sessionStorage), from = "", dir = "", wait = false, lost = false;
   var Q = [
-    { k: "sell", h: "Що ви продаєте?", o: ["Курс або програму", "Консультації, наставництво", "Навчання в онлайн-школі", "Інші послуги"] },
+    { k: "sell", h: "Що ви продаєте?", s: "Три короткі питання, і оберете час консультації.", o: ["Курс або програму", "Консультації, наставництво", "Навчання в онлайн-школі", "Інші послуги"] },
     { k: "leads", h: "Скільки заявок приходить за місяць?", s: "Приблизно, з усіх джерел разом.", o: ["Поки жодної", "До 20", "20–50", "50–150", "Понад 150"] },
     { k: "team", h: "Хто відповідає на заявки?", o: ["Я сам або сама", "1–3 менеджери", "4–10 менеджерів", "Понад 10 менеджерів"] }
   ];
@@ -131,8 +131,10 @@
   function load() {
     if (!C.backendV2 || wait) return; wait = true;
     fetch(C.endpoint + "?action=slots").then(function (r) { return r.json(); }).then(function (j) { open = j.slots || []; }).catch(function () { open = open || []; })
-      .then(function () { wait = false; if (!dlg.open || !saved) return; if (i === Q.length + 1 && $(".sk", body)) draw(); else if (i === N - 1 && A.slot && !fits()) busy(); });
+      .then(function () { wait = false; near_(); if (!dlg.open || !saved) return; if (i === Q.length + 1 && $(".sk", body)) draw(); else if (i === N - 1 && A.slot && !fits()) busy(); });
   }
+  /* «Найближчий час» на першому екрані й унизу сторінки: лише якщо графік справді відповів */
+  function near_() { var d = days()[0]; $$("[data-near]").forEach(function (e) { e.textContent = d ? "Найближчий час: " + d.w + ", " + d.n + ", " + hm(d.s[0]) : ""; }); }
   function prev() { if (i) { i--; dir = "back"; draw(); } }
   back.onclick = prev;
   $("[data-close]", dlg).onclick = function () { dlg.close(); };
@@ -140,5 +142,6 @@
   function show(place) { from = place; load(); near(); if (saved) i = Math.max(i, Q.length + 1); else { i = 0; while (i < Q.length && A[Q[i].k] && A[Q[i].k] !== "Поки жодної") i++; } X.openDlg(dlg); draw(); X.track("form_open", { place: from }); }
   function near() { if ($("link[rel=prefetch]")) return; ["dyakuyu/", "assets/js/thanks.js"].forEach(function (u) { var l = document.createElement("link"); l.rel = "prefetch"; l.href = X.root + u; document.head.appendChild(l); }); }
   $$("[data-book]").forEach(function (b) { b.addEventListener("click", function (e) { e.preventDefault(); show(b.dataset.cta || ""); }); });
+  addEventListener("load", function () { setTimeout(function () { if (!open) load(); }, 1200); });
   if (location.hash === "#zapys") { taken = X.get("d_taken", sessionStorage) || ""; X.set("d_taken", "", sessionStorage); show("link"); }
 })();

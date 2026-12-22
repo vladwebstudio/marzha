@@ -1,13 +1,14 @@
 /* Маржа: спільні стилі. Шовкові фони, золото, картки, діалоги. */
 @font-face{font-family:"DX";src:url(../fonts/xc800.woff2) format("woff2");font-weight:800;font-display:swap}
 @font-face{font-family:"DS";src:url(../fonts/ss.woff2) format("woff2");font-weight:400 700;font-display:swap}
-@font-face{font-family:"DX-fb";src:local("Arial Narrow"),local("Arial");size-adjust:72%;font-weight:800}
+@font-face{font-family:"DX-fb";src:local("Arial Bold"),local("Arial-BoldMT"),local("Roboto Bold"),local("Roboto-Bold"),local("Helvetica Neue Bold"),local("Liberation Sans Bold");size-adjust:61%;font-weight:800}
+@font-face{font-family:"DS-fb";src:local("Arial"),local("ArialMT"),local("Roboto"),local("Helvetica Neue"),local("Liberation Sans");size-adjust:93%}
 :root{
   --night:#060A1F;--navy:#0C1540;--navy2:#141F5C;--blue:#1E40E0;--pearl:#F3F5FC;--ink:#0A0F2B;--sub:#4B5478;--rule:#D5DAEC;
   --gold:linear-gradient(100deg,#C4852B 0%,#F0C36A 26%,#FFF0C6 50%,#EFC068 74%,#C08029 100%);
   --goldt:linear-gradient(100deg,#E0A548 0%,#FBDD96 38%,#FFF3D0 55%,#EDBD63 100%);
   --satin:url(../img/satin-sapphire.webp);--fg:#fff;--soft:#BAC5F0;
-  --x:"DX","DX-fb","Arial Narrow",sans-serif;--s:"DS",system-ui,-apple-system,"Segoe UI",sans-serif;
+  --x:"DX","DX-fb","Arial Narrow",sans-serif;--s:"DS","DS-fb",system-ui,-apple-system,"Segoe UI",sans-serif;
   --gut:clamp(16px,4vw,40px);--sec:clamp(56px,8vw,104px)
 }
 *{box-sizing:border-box}
@@ -318,3 +319,7 @@ dialog::backdrop{background:rgba(3,6,28,.78)}
 @keyframes spin{to{transform:rotate(1turn)}}@media(prefers-reduced-motion:reduce){.stt.go::before{animation-duration:3s}}
 .days.sk i{height:66px;border-radius:14px;background:#E3E8FA;animation:sk 1.1s ease-in-out infinite alternate}@keyframes sk{to{background:#F2F4FD}}
 .lost .link{display:inline;width:auto;margin:0;min-height:0;padding:0;font:inherit;color:inherit}
+
+/* Найближчий вільний час: справжній, з графіка. Місце під рядок зарезервоване, щоб нічого не стрибало */
+.near{display:block;min-height:1.4em;line-height:1.4;font-weight:600;color:#F6D28A}.hero .near{font-size:16px}.frame .near{margin-top:14px;font-size:17px;text-align:center}
+.mid{text-align:center;margin-top:34px}
