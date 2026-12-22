@@ -25,7 +25,7 @@
     $("#o-l").textContent = l; $("#o-k").textContent = X.money(k); $("#o-p").textContent = p;
     $("#r-lost").textContent = lost ? lost + " " + plural(lost, "людина написала й не оплатила", "людини написали й не оплатили", "людей написали й не оплатили") : "Оплачують усі, хто написав";
     count(lost * k);
-    $("#r-back-t").textContent = back ? "Якщо дійде лише " + (back === 1 ? "одна людина" : "кожен двадцятий, це " + back + " " + plural(back, "людина", "людини", "людей")) : "Тут уже нема чого повертати";
+    $("#r-back-t").textContent = back ? "Якщо повернути лише " + back + " із " + lost : "Тут уже нема чого повертати";
     $("#r-back").textContent = back ? "+" + X.money(back * k) : X.money(0);
     var n = Math.round(Math.min(12, Math.max(lost ? 1 : 0, Math.log10(Math.max(1, lost * k / 700)) * 5.4)));
     coins.forEach(function (m, i) { m.classList.toggle("off", i >= n); });
