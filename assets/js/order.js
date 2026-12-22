@@ -23,7 +23,7 @@
       if (!X.okContact(E.contact.value)) return bad("Потрібен нік у Telegram (@nickname) або номер телефону", E.contact);
       if (!E.ok.checked) return bad("Поставте позначку, щоб прийняти умови", E.ok);
       var id = X.uid(), txt = "Добрий день! Прошу рахунок: пакет «" + p.name + "», " + sum + " €, " + MODE[m] + ". " + E.name.value.trim();
-      var go = X.push({ type: "order", id: id, name: E.name.value.trim(), contact: E.contact.value.trim(), link: "", leads: "", check: p.name + ", " + sum + " €", note: "ЗАПИТ НА РАХУНОК: " + p.name + "\nСума " + sum + " €, " + MODE[m] + "\nЗараз: " + first + " €" + (link ? "\nПерейшов до WayForPay" : ""), page: "Маржа: " + X.page, plan: k, mode: m });
+      var go = X.push({ type: "order", id: id, name: E.name.value.trim(), contact: E.contact.value.trim(), link: "", leads: "", check: p.name + ", " + sum + " €", note: "ЗАПИТ НА РАХУНОК: " + p.name + "\nСума " + sum + " €, " + MODE[m] + "\nЗараз: " + first + " €" + (link ? "\nПерейшов до WayForPay" : ""), page: "Маржа: " + X.page, plan: k, mode: m, path: X.journey() });
       X.track("InvoiceRequest", { plan: k, mode: m }, id);
       if (link) { location.href = link; return; }
       /* Екран одразу, запит іде у фоні. Не пройшов після трьох спроб: чесно кажемо й даємо Telegram */

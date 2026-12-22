@@ -72,7 +72,7 @@
       if (!f.elements.ok.checked) return bad("Поставте позначку згоди, без неї я не можу зберегти ваш контакт", f.elements.ok);
       var id = X.uid(), c = X.json("d_calc", sessionStorage), seg = segment();
       var note = ["ЧАС ЩЕ НЕ ОБРАНО", "Відповідає: " + A.team, "Сегмент " + seg + ", показати: " + hint(), c ? "Калькулятор: " + c.leads + " заявок, чек " + c.check + " €, оплат " + c.paid : "", "Реклама: " + X.utmLine(), C.ab.on ? "Варіант " + X.get("d_ab") : ""].filter(Boolean).join("\n");
-      saved = { id: id, seg: seg, lead: { name: A.name.trim(), contact: A.contact.trim(), link: "", leads: A.leads, check: A.sell, team: A.team, segment: seg, calc: c }, note: note };
+      saved = { id: id, seg: seg, lead: { name: A.name.trim(), contact: A.contact.trim(), link: "", leads: A.leads, check: A.sell, team: A.team, segment: seg, calc: c }, note: note, path: X.journey() };
       X.set("d_saved", JSON.stringify(saved), sessionStorage); keep("", "");
       X.track("Lead", { segment: seg }, id); if (seg !== "C") X.track("QualifiedLead", { segment: seg }, id + "q");
       lead(); i++; draw();
@@ -81,7 +81,8 @@
   /* Заявка йде у фоні. Якщо після трьох спроб не пройшла, чесно кажемо про це на поточному кроці */
   function lead() {
     lost = false; warn();
-    X.push(Object.assign({ type: "lead", id: saved.id, note: saved.note, page: "Маржа: консультація" }, saved.lead))
+    if (window.clarity) window.clarity("set", "lead", saved.id);
+    X.push(Object.assign({ type: "lead", id: saved.id, path: saved.path, note: saved.note, page: "Маржа: консультація" }, saved.lead))
       .catch(function () { lost = true; X.track("form_fail"); warn(); });
   }
   function warn() {
@@ -121,7 +122,7 @@
     $("[data-send]", body).onclick = function () {
       if (C.backendV2 && open && !fits()) return busy();
       /* Дані вже перевірені, тому показуємо «дякую» одразу. Закріплює час сторінка dyakuyu/ і сама скаже, якщо його встигли зайняти */
-      keep(A.slot, lab, Object.assign({}, saved.lead, { type: "slot", id: saved.id, note: "ОБРАНО ЧАС: " + lab + " (Київ)\n" + saved.note.replace(/^ЧАС ЩЕ НЕ ОБРАНО\n/, ""), page: "Маржа: час консультації", slot: A.slot, slotLabel: lab }));
+      keep(A.slot, lab, Object.assign({}, saved.lead, { type: "slot", id: saved.id, path: saved.path, note: "ОБРАНО ЧАС: " + lab + " (Київ)\n" + saved.note.replace(/^ЧАС ЩЕ НЕ ОБРАНО\n/, ""), page: "Маржа: час консультації", slot: A.slot, slotLabel: lab }));
       location.href = X.root + "dyakuyu/";
     };
   }

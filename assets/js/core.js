@@ -27,17 +27,34 @@
   var FB = { ViewContent: 1, Lead: 1, Schedule: 1, InitiateCheckout: 1, Contact: 1 };
   function track(name, p, id) {
     p = p || {};
-    queue.push({ t: Date.now(), n: name, p: p });
+    queue.push({ t: Date.now(), n: name, p: p }); step(name, p);
     (W.dataLayer = W.dataLayer || []).push(Object.assign({ event: name }, p));
     if (W.fbq) W.fbq(FB[name] ? "track" : "trackCustom", name, p, id ? { eventID: id } : undefined);
     if (W.gtag) W.gtag("event", name, p);
     if (W.clarity) W.clarity("event", name);
   }
   function once(name, p) { var k = name + JSON.stringify(p || {}); if (!fired[k]) { fired[k] = 1; track(name, p); } }
-  W.addEventListener("pagehide", function () {
+  /* Власна статистика: без імен і без сторонніх сервісів. Натиснули «Ні» в запиті про аналітику: не збираємо */
+  function flushEvents() {
     if (!C.backendV2 || !queue.length || !navigator.sendBeacon) return;
-    navigator.sendBeacon(C.endpoint, JSON.stringify({ type: "events", sid: sid, page: page, utm: utm, list: queue.splice(0, 60) }));
-  });
+    var l = queue.splice(0, 60); if (get("d_ok") === "n") return;
+    navigator.sendBeacon(C.endpoint, JSON.stringify({ type: "events", sid: sid, page: page, utm: utm, me: get("d_me") ? 1 : 0, list: l }));
+  }
+  W.addEventListener("pagehide", function () { track("leave", { s: Math.round((Date.now() - t00) / 1000), block: last }); flushEvents(); });
+
+  /* Шлях людини до заявки: додається до заявки, щоб на дзвінку знати, що її зачепило */
+  var t00 = Date.now(), BL = { hero: "перший екран", what: "що я роблю", calc: "калькулятор", twoends: "два фінали", pain: "три місця", forwho: "самі чи команда", consult: "що дасть консультація", fit: "кому підходить", faq: "питання", final: "кінець сторінки", keis: "кейси", get: "що входить", blocks: "кроки програми", packs: "порівняння пакетів", price: "ціни", special: "спецціна", bonus: "бонуси", ai: "ШІ-аналіз" };
+  var way = json("d_way", sessionStorage) || { t: t00, b: [], c: [], q: [] };
+  function step(n, p) {
+    if (n === "view_block" && BL[p.block] && way.b.indexOf(BL[p.block]) < 0) way.b.push(BL[p.block]);
+    else if (n === "click" && p.x && way.c.indexOf(p.x) < 0) way.c.push(p.x);
+    else if (n === "faq_open") way.q.push(p.q); else return;
+    set("d_way", JSON.stringify(way), sessionStorage);
+  }
+  function journey() {
+    var s = Math.round((Date.now() - way.t) / 1000), k = json("d_calc", sessionStorage);
+    return ["На сайті " + (s > 59 ? Math.floor(s / 60) + " хв " : "") + s % 60 + " с", way.b.length ? "Дивився: " + way.b.join(", ") : "", way.c.length ? "Натискав: " + way.c.slice(0, 8).join(", ") : "", way.q.length ? "Питання: " + way.q.slice(0, 5).join(" ") : "", k ? "Рахував: " + k.leads + " заявок, чек " + k.check + " €, оплат " + k.paid : ""].filter(Boolean).join("\n").slice(0, 480);
+  }
 
   /* Глибина прокрутки, перегляд блоків, точка виходу */
   var marks = [25, 50, 75, 90], last = "", t = 0;
@@ -66,12 +83,25 @@
       hide.forEach(function (h) { so.observe(h); });
     }
   }
-  D.addEventListener("visibilitychange", function () { if (D.visibilityState === "hidden") once("exit_block", { block: last, page: page }); });
+  D.addEventListener("visibilitychange", function () { if (D.visibilityState === "hidden") { once("exit_block", { block: last, page: page }); flushEvents(); } });
   D.addEventListener("click", function (e) {
     var a = e.target.closest("[data-cta]"); if (a) track("cta_click", { place: a.dataset.cta, page: page });
+    var b = e.target.closest("a,button"); if (b && !b.closest("dialog")) { var x = (b.textContent || b.getAttribute("aria-label") || "").replace(/\s+/g, " ").trim().slice(0, 40); if (x) track("click", { x: x, sec: ((b.closest("[data-sec]") || {}).dataset || {}).sec || "" }); }
     var g = e.target.closest('a[href*="t.me/"]'); if (g) track("Contact", { channel: "telegram", page: page });
   });
-  D.addEventListener("toggle", function (e) { if (e.target.open && e.target.closest(".faq")) once("faq_open", { q: $("summary", e.target).textContent.slice(0, 60) }); }, true);
+  /* Питання й відповіді: плавно розкриваються й закриваються, сторінка не смикається */
+  $$(".faq details").forEach(function (d) {
+    var h = $("summary", d), an = null, open = false;
+    h.addEventListener("click", function (e) {
+      e.preventDefault(); open = !open; d.classList.toggle("on", open);
+      if (open) once("faq_open", { q: h.textContent.trim().slice(0, 60) });
+      if (matchMedia("(prefers-reduced-motion:reduce)").matches || !d.animate) { d.open = open; return; }
+      var from = d.offsetHeight; if (an) an.cancel(); d.open = true;
+      var to = open ? d.offsetHeight : h.offsetHeight; d.style.overflow = "hidden";
+      an = d.animate({ height: [from + "px", to + "px"] }, { duration: open ? 280 : 220, easing: "cubic-bezier(.25,.8,.3,1)" });
+      an.onfinish = function () { an = null; d.style.overflow = ""; d.open = open; };
+    });
+  });
 
   /* Лічильники: лише після згоди */
   var FUNNEL = page === "voronka" || page === "dyakuyu"; // тарифи показують на дзвінку, лічильники там не потрібні
@@ -115,7 +145,7 @@
   } else D.documentElement.classList.remove("js");
   /* Заявка: повертає проміс, успіх лише коли сервер відповів ok */
   function send(d) {
-    d.sid = sid; d.utm = utm;
+    d.sid = sid; d.utm = utm; d.me = get("d_me") ? 1 : 0;
     var ctl = new AbortController(), tm = setTimeout(function () { ctl.abort(); }, 20000);
     return fetch(C.endpoint, { method: "POST", headers: { "Content-Type": "text/plain;charset=utf-8" }, body: JSON.stringify(d), signal: ctl.signal, keepalive: true })
       .then(function (r) { return r.json(); })
@@ -155,7 +185,7 @@
     e.textContent = parts.join(", ");
   });
 
-  W.D = { $: $, $$: $$, get: get, set: set, json: json, uid: uid, root: root, page: page, track: track, once: once, money: money, push: push, utmLine: utmLine, tg: tg, okContact: okContact, openDlg: openDlg, utm: utm };
-  track("page", { page: page });
+  W.D = { $: $, $$: $$, get: get, set: set, json: json, uid: uid, root: root, page: page, track: track, once: once, money: money, push: push, journey: journey, utmLine: utmLine, tg: tg, okContact: okContact, openDlg: openDlg, utm: utm };
+  (function () { var r = ""; try { r = D.referrer && new URL(D.referrer).host; } catch (e) {} track("page", { page: page, dev: innerWidth < 760 ? "phone" : "pc", ref: r === location.host ? "" : r }); })();
   flush();
 })();
